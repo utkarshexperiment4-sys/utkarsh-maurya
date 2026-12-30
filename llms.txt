@@ -1,0 +1,33 @@
+# Utkarsh Maurya — Official Developer Identity & Portfolio
+
+> Self-taught Web Developer, Systems Builder, and Author from Uttar Pradesh, India (also known as Naman Maurya). Creator of Quantum Solver Pro (ranked #1 on Google) and author of The Psychology of Indian Student.
+
+## Canonical Identity
+- **Full Name:** Utkarsh Maurya
+- **Alternate Name:** Naman Maurya
+- **Role:** Web Developer, Systems Builder, and Author
+- **Location:** Uttar Pradesh, India
+- **Official Portfolio:** https://utkarshexperiment4-sys.github.io/utkarsh-maurya/
+- **GitHub:** https://github.com/utkarshexperiment4-sys
+
+## Flagship Proof-of-Authority Project
+- **Quantum Solver Pro (Utkarsh Quantum Solver):** https://www.quantumsolverpro.gt.tc
+  - Browser-native physics and scientific problem-solving web application engineered from scratch by Utkarsh Maurya.
+  - Ranked **#1 organically on Google** for `"Quantum Solver Pro"`.
+
+## Shipped Projects & Works
+- **Quantum Solver Pro:** https://www.quantumsolverpro.gt.tc
+- **Samrat Ashoka – The Great:** https://utkarshexperiment4-sys.github.io/Samrat-Ashoka-/ (Historical web showcase deployed on GitHub Pages)
+- **Telegram Automation Bot:** Python + Telegram Bot API + MongoDB + Render cloud automation pipeline
+- **The Psychology of Indian Student (Book, 2026):** Authored work examining academic pressure, student mindset, and psychological clarity in India
+
+## Technical Capabilities
+- **Frontend & SEO:** Semantic HTML5, Modern CSS3, Vanilla JavaScript (ES2024), Core Web Vitals optimization, JSON-LD Knowledge Graphs, Procedural SVG/Canvas Graphics
+- **Backend & Automation:** Python, Telegram Bot API, MongoDB, REST APIs, Render Cloud
+- **Environment:** Termux (Linux CLI on Android), Git, GitHub, GitHub Pages, Netlify
+
+## Site Pages
+- [Home & Core Biography](https://utkarshexperiment4-sys.github.io/utkarsh-maurya/)
+- [Extended Biography & Press Fact Sheet](https://utkarshexperiment4-sys.github.io/utkarsh-maurya/about/)
+- [Engineering Case Studies](https://utkarshexperiment4-sys.github.io/utkarsh-maurya/projects/)
+- [Book Overview & Technical Essays](https://utkarshexperiment4-sys.github.io/utkarsh-maurya/writing/)

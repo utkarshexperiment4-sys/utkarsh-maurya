@@ -1,0 +1,25 @@
+{
+  "name": "Utkarsh Maurya — Web Developer & Builder",
+  "short_name": "Utkarsh Maurya",
+  "description": "Official developer biography, interactive terminal portfolio, and engineering case studies of Utkarsh Maurya — creator of #1 Google-ranked Quantum Solver Pro.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#030305",
+  "theme_color": "#030305",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

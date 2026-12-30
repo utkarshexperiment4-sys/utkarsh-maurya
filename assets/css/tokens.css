@@ -1,0 +1,133 @@
+/* ==========================================================================
+   Design Tokens — Obsidian Editorial Luxury System
+   Zero-Photo Architecture • WCAG 2.2 AA/AAA Contrast • CLS 0.000 Fallbacks
+   ========================================================================== */
+
+@font-face {
+  font-family: "Syne Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("DejaVu Sans");
+  size-adjust: 108%;
+  ascent-override: 92%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Inter"), local("Segoe UI"), local("Roboto"), local("Helvetica Neue"), local("Arial");
+  size-adjust: 100%;
+  ascent-override: 96%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "JetBrains Mono Fallback";
+  src: local("JetBrains Mono"), local("DejaVu Sans Mono"), local("Liberation Mono"), local("Courier New");
+  size-adjust: 98%;
+  ascent-override: 96%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+:root {
+  /* Surface Hierarchy */
+  --bg-void: #030305;
+  --bg-obsidian: #08080c;
+  --bg-surface: #0e0e14;
+  --bg-surface-elevated: #12121b;
+  --bg-surface-hover: #14141e;
+  --bg-glass: rgba(12, 12, 18, 0.72);
+  --bg-terminal: #06060a;
+
+  /* Hairlines & Structural Borders */
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-default: rgba(255, 255, 255, 0.13);
+  --border-strong: rgba(255, 255, 255, 0.24);
+  --border-accent: rgba(0, 240, 255, 0.38);
+  --border-emerald: rgba(16, 185, 129, 0.38);
+
+  /* Ink & Typography Contrast */
+  --text-primary: #f5f5f7;
+  --text-secondary: #b4b4c2;
+  --text-muted: #848498;
+
+  /* Signal Accents */
+  --accent-cyan: #00f0ff;
+  --accent-cyan-soft: rgba(0, 240, 255, 0.12);
+  --accent-emerald: #10b981;
+  --accent-emerald-soft: rgba(16, 185, 129, 0.12);
+  --accent-indigo: #6366f1;
+  --accent-indigo-soft: rgba(99, 102, 241, 0.14);
+  --accent-amber: #f59e0b;
+
+  /* Font Stacks */
+  --font-display: "Syne", "Syne Fallback", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", "Inter Fallback", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Fluid Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: clamp(1.0625rem, 1vw + 0.85rem, 1.1875rem);
+  --text-lg: clamp(1.25rem, 1.4vw + 0.9rem, 1.5rem);
+  --text-xl: clamp(1.5rem, 2vw + 1rem, 2rem);
+  --text-2xl: clamp(1.85rem, 3vw + 1.1rem, 2.75rem);
+  --text-3xl: clamp(2.15rem, 4vw + 1.2rem, 3.35rem);
+  --text-hero: clamp(2.85rem, 8.5vw, 6.75rem);
+
+  /* Layout & Spacing */
+  --container-max: 1200px;
+  --measure-editorial: 68ch;
+  --nav-height: 64px;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6.5rem;
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-card: 0 24px 60px -24px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-float: 0 24px 80px -12px rgba(0, 0, 0, 0.92), 0 0 0 1px var(--border-default);
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 160ms;
+  --duration-base: 280ms;
+  --duration-slow: 560ms;
+
+  /* Z-index layers */
+  --z-base: 1;
+  --z-canvas: 2;
+  --z-content: 10;
+  --z-sticky: 30;
+  --z-header: 50;
+  --z-drawer: 70;
+  --z-modal: 90;
+  --z-toast: 100;
+}
+
+/* Optional High-Contrast Focus Mode toggled from Command Palette */
+html.high-contrast {
+  --bg-void: #000000;
+  --bg-obsidian: #040407;
+  --bg-surface: #0a0a10;
+  --border-subtle: rgba(255, 255, 255, 0.2);
+  --border-default: rgba(255, 255, 255, 0.36);
+  --border-strong: rgba(255, 255, 255, 0.6);
+  --text-primary: #ffffff;
+  --text-secondary: #e2e2ec;
+  --text-muted: #b6b6ca;
+}

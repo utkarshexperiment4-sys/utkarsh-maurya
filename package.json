@@ -1,0 +1,17 @@
+{
+  "name": "utkarsh-maurya-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Flagship zero-framework developer biography, interactive portfolio, and technical SEO architecture for Utkarsh Maurya.",
+  "scripts": {
+    "dev": "npx --yes serve . -l 4173",
+    "preview": "python3 -m http.server 4173",
+    "build-assets": "node scripts/generate-assets.mjs",
+    "sync-domain": "node scripts/configure-domain.mjs",
+    "audit": "node scripts/audit.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
