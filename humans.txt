@@ -1,13 +1,15 @@
-/* TEAM */
-Creator & Systems Architect: Utkarsh Maurya (also known as Naman Maurya)
+/* AUTHOR */
+Utkarsh Maurya (also known as Naman Maurya)
 Location: Uttar Pradesh, India
 GitHub: https://github.com/utkarshexperiment4-sys
-Flagship App: https://www.quantumsolverpro.gt.tc
+Website: https://www.utkarshmaurya.workers.dev/
 
-/* THANKS */
-Built directly with open web standards—zero runtime frameworks, zero stock imagery.
+/* PROJECTS */
+UtkForceAI: https://utkarshexperiment4-sys.github.io/UTKFORCEAI-/
+Quantum Solver Pro: https://www.quantumsolverpro.gt.tc
+Chitrapat: https://utkarshexperiment4-sys.github.io/Chitrapat/
+Tiwari Tent House: https://tiwaritenthouse.vercel.app/
 
-/* SITE */
-Last update: 2026-12-30
-Standards: HTML5, CSS3, ES2024 JavaScript, JSON-LD, WCAG 2.2 AA
-Canonical Root: https://utkarshexperiment4-sys.github.io/utkarsh-maurya/
+/* BUILT WITH */
+Plain HTML5, CSS3, ES2024 JavaScript, Termux CLI, and Python/FastAPI on Render.
+Last updated: 2026-12-31

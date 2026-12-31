@@ -22,21 +22,25 @@ function collectValidProfiles(config) {
   const pushValid = (val) => {
     if (typeof val !== 'string') return;
     const trimmed = val.trim();
-    if (!trimmed) return;
-    if (!/^https?:\/\//i.test(trimmed)) return;
+    if (!trimmed || !/^https?:\/\//i.test(trimmed)) return;
     if (!seen.has(trimmed)) {
       seen.add(trimmed);
       list.push(trimmed);
     }
   };
-  if (Array.isArray(config.socialProfiles)) {
-    config.socialProfiles.forEach(pushValid);
-  }
+  if (Array.isArray(config.socialProfiles)) config.socialProfiles.forEach(pushValid);
   if (config.optionalProfiles && typeof config.optionalProfiles === 'object') {
     Object.values(config.optionalProfiles).forEach(pushValid);
   }
-  if (config.githubUrl) pushValid(config.githubUrl);
-  if (config.flagshipProjectUrl) pushValid(config.flagshipProjectUrl);
+  [
+    config.githubUrl,
+    config.utkforceAiUrl,
+    config.flagshipProjectUrl,
+    config.chitrapatUrl,
+    config.tiwariTentHouseUrl,
+    config.samratAshokaUrl,
+    config.instagramUrl
+  ].forEach(pushValid);
   return list;
 }
 
@@ -53,22 +57,54 @@ function rewriteSiteUrls(text, oldBase, newBase, protectedUrls) {
 
   protectedUrls.forEach((url, idx) => {
     if (!url) return;
+    const clean = url.replace(/\/+$/, '');
     const token = `__PROTECTED_EXTERNAL_URL_${idx}__`;
-    if (safeText.includes(url)) {
-      placeholders.set(token, url);
-      safeText = safeText.split(url).join(token);
+    if (safeText.includes(clean)) {
+      placeholders.set(token, clean);
+      safeText = safeText.split(clean).join(token);
     }
   });
 
-  // Replace exact occurrences of oldBase followed by valid site paths, quotes, whitespace, or anchors
   const escapedOld = oldBase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const pattern = new RegExp(`${escapedOld}(?=(?:/(?:about|projects|writing|assets|sitemap\\.xml|robots\\.txt|llms\\.txt|humans\\.txt|#|$)|/|\\s|"|'|<|$))`, 'g');
+  const pattern = new RegExp(
+    `${escapedOld}(?=(?:/(?:about|projects|writing|assets|sitemap\\.xml|robots\\.txt|llms\\.txt|humans\\.txt|ads\\.txt|#|$)|/|\\s|"|'|<|$))`,
+    'g'
+  );
   safeText = safeText.replace(pattern, newBase);
 
   for (const [token, originalUrl] of placeholders.entries()) {
     safeText = safeText.split(token).join(originalUrl);
   }
   return safeText;
+}
+
+function replaceMarkedSection(html, key, innerContent) {
+  const start = `<!-- CONFIG:${key}_START -->`;
+  const end = `<!-- CONFIG:${key}_END -->`;
+  const startIdx = html.indexOf(start);
+  const endIdx = html.indexOf(end);
+  if (startIdx === -1 || endIdx === -1 || endIdx < startIdx) return html;
+  const block = innerContent ? `${start}\n  ${innerContent}\n  ${end}` : `${start}${end}`;
+  return html.slice(0, startIdx) + block + html.slice(endIdx + end.length);
+}
+
+function syncHeadHooks(html, config) {
+  const gsc = (config.googleSiteVerification || '').trim();
+  const ga = (config.gaMeasurementId || '').trim();
+  const adsense = (config.adsenseClientId || '').trim();
+
+  const gscTag = gsc ? `<meta name="google-site-verification" content="${gsc}">` : '';
+  const gaTag = ga
+    ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga)}"></script>`
+    : '';
+  const adsTag = adsense
+    ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(adsense)}" crossorigin="anonymous"></script>`
+    : '';
+
+  let out = replaceMarkedSection(html, 'GOOGLE_VERIFICATION', gscTag);
+  out = replaceMarkedSection(out, 'GA4', gaTag);
+  out = replaceMarkedSection(out, 'ADSENSE', adsTag);
+  return out;
 }
 
 function syncJsonLdBlocks(html, sameAsList, config) {
@@ -138,15 +174,44 @@ Sitemap: ${baseUrl}/sitemap.xml
 `;
 }
 
+function syncRuntimeConfig(config, baseUrl) {
+  const payload = {
+    baseUrl,
+    contactEndpoint: (config.contactEndpoint || '').trim(),
+    analyticsEndpoint: (config.analyticsEndpoint || '').trim(),
+    gaMeasurementId: (config.gaMeasurementId || '').trim(),
+    adsenseClientId: (config.adsenseClientId || '').trim(),
+    adsenseSlots: config.adsenseSlots || {}
+  };
+  const outPath = path.join(ROOT, 'assets/js/runtime-config.js');
+  const content = `// Auto-generated from site.config.json via scripts/configure-domain.mjs\nexport const SITE_RUNTIME = ${JSON.stringify(payload, null, 2)};\n`;
+  fs.writeFileSync(outPath, content, 'utf8');
+}
+
+function syncAdsTxt(config) {
+  const adsense = (config.adsenseClientId || '').trim();
+  const adsTxtPath = path.join(ROOT, 'ads.txt');
+  if (!adsense) {
+    if (fs.existsSync(adsTxtPath)) fs.unlinkSync(adsTxtPath);
+    return;
+  }
+  const pubId = adsense.replace(/^ca-/i, '');
+  fs.writeFileSync(adsTxtPath, `google.com, ${pubId}, DIRECT, f08c47fec0942fa0\n`, 'utf8');
+}
+
 function main() {
   const configPath = path.join(ROOT, 'site.config.json');
   const config = readJson(configPath);
   const newBase = normalizeBaseUrl(config.baseUrl);
-  const lastModified = config.lastModified || '2026-12-30';
+  const lastModified = config.lastModified || '2026-12-31';
   const sameAsList = collectValidProfiles(config);
   const protectedUrls = [
     config.samratAshokaUrl,
-    config.flagshipProjectUrl
+    config.flagshipProjectUrl,
+    config.utkforceAiUrl,
+    config.chitrapatUrl,
+    config.tiwariTentHouseUrl,
+    config.contactEndpoint
   ].filter(Boolean);
 
   const htmlFiles = [
@@ -172,6 +237,7 @@ function main() {
     if (detectedOldBase) {
       content = rewriteSiteUrls(content, detectedOldBase, newBase, protectedUrls);
     }
+    content = syncHeadHooks(content, config);
     content = syncJsonLdBlocks(content, sameAsList, config);
     fs.writeFileSync(absPath, content, 'utf8');
     updatedCount++;
@@ -189,19 +255,12 @@ function main() {
     updatedCount++;
   }
 
-  const sitemapPath = path.join(ROOT, 'sitemap.xml');
-  if (fs.existsSync(sitemapPath)) {
-    fs.writeFileSync(sitemapPath, syncSitemap(newBase, lastModified), 'utf8');
-    updatedCount++;
-  }
+  fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), syncSitemap(newBase, lastModified), 'utf8');
+  fs.writeFileSync(path.join(ROOT, 'robots.txt'), syncRobots(newBase), 'utf8');
+  syncRuntimeConfig(config, newBase);
+  syncAdsTxt(config);
 
-  const robotsPath = path.join(ROOT, 'robots.txt');
-  if (fs.existsSync(robotsPath)) {
-    fs.writeFileSync(robotsPath, syncRobots(newBase), 'utf8');
-    updatedCount++;
-  }
-
-  console.log(`[configure-domain] Synchronized ${updatedCount} files to baseUrl: ${newBase}`);
+  console.log(`[configure-domain] Synchronized ${updatedCount + 3} files to baseUrl: ${newBase}`);
   console.log(`[configure-domain] Active Person.sameAs (${sameAsList.length}): ${sameAsList.join(', ')}`);
 }
 

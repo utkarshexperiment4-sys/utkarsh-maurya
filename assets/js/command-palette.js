@@ -10,72 +10,76 @@ function buildCommands() {
   return [
     {
       id: 'home',
-      title: 'Navigate to Home',
+      title: 'Home',
       category: 'PAGE',
       keywords: 'home index top utkarsh maurya',
-      run: () => {
-        window.location.href = root;
-      }
+      run: () => { window.location.href = root; }
     },
     {
       id: 'about',
-      title: 'Extended Biography & Press Fact Sheet',
+      title: 'About & Biography',
       category: 'PAGE',
-      keywords: 'about biography story naman maurya press pdf',
-      run: () => {
-        window.location.href = `${root}about/`;
-      }
+      keywords: 'about biography story termux hardware naman maurya',
+      run: () => { window.location.href = `${root}about/`; }
     },
     {
       id: 'projects',
-      title: 'Projects & Engineering Case Studies',
+      title: 'Projects & Case Studies',
       category: 'PAGE',
-      keywords: 'projects case studies quantum samrat bot',
-      run: () => {
-        window.location.href = `${root}projects/`;
-      }
+      keywords: 'projects utkforceai quantum chitrapat tiwari tent bot',
+      run: () => { window.location.href = `${root}projects/`; }
     },
     {
       id: 'writing',
-      title: 'Writing, Book & Technical Essays',
+      title: 'Book & Writing',
       category: 'PAGE',
-      keywords: 'writing book essays psychology indian student termux seo',
-      run: () => {
-        window.location.href = `${root}writing/`;
-      }
+      keywords: 'writing book essays psychology indian student termux',
+      run: () => { window.location.href = `${root}writing/`; }
+    },
+    {
+      id: 'utkforceai',
+      title: 'Launch UtkForceAI',
+      category: 'AI ASSISTANT',
+      keywords: 'utkforceai ai assistant rag gemini openrouter',
+      run: () => { window.open('https://utkarshexperiment4-sys.github.io/UTKFORCEAI-/', '_blank', 'noopener'); }
     },
     {
       id: 'quantum',
-      title: 'Open Quantum Solver Pro (www.quantumsolverpro.gt.tc)',
-      category: 'LIVE APP #1',
-      keywords: 'quantum solver pro app physics launch live',
-      run: () => {
-        window.open('https://www.quantumsolverpro.gt.tc', '_blank', 'noopener');
-      }
+      title: 'Open Quantum Solver Pro',
+      category: 'WEB APP (#1)',
+      keywords: 'quantum solver pro physics calculator',
+      run: () => { window.open('https://www.quantumsolverpro.gt.tc', '_blank', 'noopener'); }
     },
     {
-      id: 'google-rank',
-      title: 'Verify #1 Google Rank for Quantum Solver Pro',
-      category: 'VERIFY SEO',
-      keywords: 'google search rank 1 verify quantum solver pro',
-      run: () => {
-        window.open('https://www.google.com/search?q=Quantum+Solver+Pro', '_blank', 'noopener,noreferrer');
-      }
+      id: 'chitrapat',
+      title: 'Open Chitrapat (Cloud Video PWA)',
+      category: 'VIDEO PWA',
+      keywords: 'chitrapat video platform cloudinary firebase',
+      run: () => { window.open('https://utkarshexperiment4-sys.github.io/Chitrapat/', '_blank', 'noopener'); }
     },
     {
-      id: 'samrat',
-      title: 'Open Samrat Ashoka – The Great Project',
-      category: 'SHOWCASE',
-      keywords: 'samrat ashoka history github pages',
+      id: 'tiwari',
+      title: 'Open Tiwari Tent House (Client Site)',
+      category: 'CLIENT SITE',
+      keywords: 'tiwari tent house vercel ut k4 services',
+      run: () => { window.open('https://tiwaritenthouse.vercel.app/', '_blank', 'noopener'); }
+    },
+    {
+      id: 'contact',
+      title: 'Jump to Direct Message Form',
+      category: 'TELEGRAM BOT',
+      keywords: 'contact message telegram form',
       run: () => {
-        window.open('https://utkarshexperiment4-sys.github.io/Samrat-Ashoka-/', '_blank', 'noopener');
+        const el = document.getElementById('contact');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        else window.location.href = `${root}#contact`;
       }
     },
     {
       id: 'terminal',
-      title: 'Focus Interactive Terminal CLI',
+      title: 'Focus Interactive Terminal',
       category: 'ACTION',
-      keywords: 'terminal cli shell whoami neofetch',
+      keywords: 'terminal cli shell whoami',
       run: () => {
         const term = document.getElementById('terminal-input');
         if (term) {
@@ -88,30 +92,19 @@ function buildCommands() {
     },
     {
       id: 'copy-url',
-      title: 'Copy Portfolio Canonical URL',
+      title: 'Copy Site URL',
       category: 'CLIPBOARD',
       keywords: 'copy url share link canonical',
       run: () => {
         const canonical = document.querySelector('link[rel="canonical"]')?.href || window.location.href;
-        copyToClipboard(canonical, 'Portfolio URL copied');
-      }
-    },
-    {
-      id: 'copy-summary',
-      title: 'Copy Canonical Identity Summary',
-      category: 'CLIPBOARD',
-      keywords: 'copy bio identity summary citation',
-      run: () => {
-        const text =
-          'Utkarsh Maurya (also known as Naman Maurya) — Web Developer, Systems Builder, and Author from Uttar Pradesh, India. Creator of Quantum Solver Pro (#1 on Google: https://www.quantumsolverpro.gt.tc).';
-        copyToClipboard(text, 'Canonical identity summary copied');
+        copyToClipboard(canonical, 'Site URL copied');
       }
     },
     {
       id: 'toggle-sound',
-      title: 'Toggle Micro-Sounds',
+      title: 'Toggle UI Micro-Sounds',
       category: 'PREFERENCE',
-      keywords: 'sound audio mute unmute waveform',
+      keywords: 'sound audio mute unmute',
       run: () => {
         const enabled = soundEngine.toggle();
         const btn = document.getElementById('sound-toggle');
@@ -121,12 +114,12 @@ function buildCommands() {
     },
     {
       id: 'toggle-contrast',
-      title: 'Toggle High-Contrast Focus Mode',
+      title: 'Toggle High-Contrast Mode',
       category: 'ACCESSIBILITY',
-      keywords: 'contrast accessibility high focus theme',
+      keywords: 'contrast accessibility high focus',
       run: () => {
         const active = document.documentElement.classList.toggle('high-contrast');
-        showToast(active ? 'High-contrast focus enabled' : 'Standard obsidian contrast restored');
+        showToast(active ? 'High-contrast mode enabled' : 'Default contrast restored');
       }
     }
   ];
@@ -164,7 +157,7 @@ function initCommandPalette() {
       empty.style.color = 'var(--text-muted)';
       empty.style.fontFamily = 'var(--font-mono)';
       empty.style.fontSize = '0.875rem';
-      empty.textContent = 'No matching actions found.';
+      empty.textContent = 'No matching actions.';
       list.appendChild(empty);
       return;
     }
@@ -202,9 +195,7 @@ function initCommandPalette() {
     const options = list.querySelectorAll('.palette-option');
     options.forEach((opt, i) => {
       opt.setAttribute('aria-selected', String(i === activeIndex));
-      if (i === activeIndex) {
-        opt.scrollIntoView({ block: 'nearest' });
-      }
+      if (i === activeIndex) opt.scrollIntoView({ block: 'nearest' });
     });
   }
 
@@ -229,9 +220,7 @@ function initCommandPalette() {
   function close() {
     backdrop.hidden = true;
     document.body.style.overflow = '';
-    if (previousFocus && typeof previousFocus.focus === 'function') {
-      previousFocus.focus();
-    }
+    if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
   }
 
   document.querySelectorAll('[data-open-palette]').forEach((trigger) => {
@@ -239,10 +228,7 @@ function initCommandPalette() {
   });
 
   if (closeBtn) closeBtn.addEventListener('click', close);
-
-  backdrop.addEventListener('click', (e) => {
-    if (e.target === backdrop) close();
-  });
+  backdrop.addEventListener('click', (e) => { if (e.target === backdrop) close(); });
 
   input.addEventListener('input', () => {
     const q = input.value;

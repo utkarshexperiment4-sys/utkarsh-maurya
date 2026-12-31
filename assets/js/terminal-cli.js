@@ -3,12 +3,15 @@ import { soundEngine } from './sound-engine.js';
 const COMMAND_LIST = [
   'help',
   'whoami',
+  'utkforce',
   'quantum',
+  'chitrapat',
+  'clients',
   'projects',
   'bio',
   'skills',
   'book',
-  'seo',
+  'contact',
   'neofetch',
   'clear'
 ];
@@ -41,8 +44,8 @@ function initTerminal() {
   const history = [];
   let historyIdx = -1;
 
-  function appendLine(contentNode) {
-    output.appendChild(contentNode);
+  function appendLine(node) {
+    output.appendChild(node);
     output.scrollTop = output.scrollHeight;
   }
 
@@ -75,61 +78,103 @@ function initTerminal() {
       case 'help': {
         printText(
           [
-            'AVAILABLE COMMANDS:',
-            '  whoami    — Verified identity record & location',
-            '  quantum   — Quantum Solver Pro (#1 Google Rank) & links',
-            '  projects  — Shipped web apps, bots, and published works',
-            '  bio       — Concise engineering story & biography jump',
-            '  skills    — Technical capabilities & stack telemetry',
-            '  book      — Details on The Psychology of Indian Student',
-            '  seo       — Live on-page JSON-LD & zero-photo audit',
-            '  neofetch  — ASCII UM emblem + live client telemetry',
-            '  clear     — Clear terminal buffer'
-          ].join('\n'),
-          'term-line'
+            'Available commands:',
+            '  whoami     — Name, location, and focus',
+            '  utkforce   — UtkForceAI assistant & RAG backend',
+            '  quantum    — Quantum Solver Pro (#1 on Google)',
+            '  chitrapat  — Cloud video-hosting PWA platform',
+            '  clients    — Tiwari Tent House & UT K4 client sites',
+            '  projects   — Full list of shipped projects',
+            '  bio        — Short story (Termux + hardware + web)',
+            '  skills     — Tools & stack I actually use',
+            '  book       — The Psychology of Indian Student',
+            '  contact    — Jump to the Telegram contact form',
+            '  neofetch   — Quick system summary',
+            '  clear      — Clear screen'
+          ].join('\n')
         );
         break;
       }
 
       case 'whoami': {
         const block = createEl('div', 'term-line');
-        block.innerHTML = '';
         block.appendChild(createEl('span', 'term-accent', 'Utkarsh Maurya'));
-        block.appendChild(document.createTextNode(' (also known as Naman Maurya)\n'));
-        block.appendChild(document.createTextNode('Role     : Self-Taught Web Developer, Systems Builder & Author\n'));
-        block.appendChild(document.createTextNode('Origin   : Uttar Pradesh, India\n'));
-        block.appendChild(document.createTextNode('Flagship : Quantum Solver Pro — #1 on Google ('));
-        block.appendChild(createLink('https://www.quantumsolverpro.gt.tc', 'www.quantumsolverpro.gt.tc'));
-        block.appendChild(document.createTextNode(')\n'));
-        block.appendChild(document.createTextNode('Workflow : Termux Linux CLI • HTML5 • JS • Python • MongoDB'));
+        block.appendChild(document.createTextNode(' (Naman Maurya)\n'));
+        block.appendChild(document.createTextNode('Focus    : Web apps, AI tools, Telegram bots, hardware tinkering\n'));
+        block.appendChild(document.createTextNode('Location : Uttar Pradesh, India\n'));
+        block.appendChild(document.createTextNode('Builds   : '));
+        block.appendChild(createLink('https://utkarshexperiment4-sys.github.io/UTKFORCEAI-/', 'UtkForceAI'));
+        block.appendChild(document.createTextNode(' • '));
+        block.appendChild(createLink('https://www.quantumsolverpro.gt.tc', 'Quantum Solver Pro'));
+        block.appendChild(document.createTextNode(' • '));
+        block.appendChild(createLink('https://utkarshexperiment4-sys.github.io/Chitrapat/', 'Chitrapat'));
+        appendLine(block);
+        break;
+      }
+
+      case 'utkforce':
+      case 'ai': {
+        const block = createEl('div', 'term-line');
+        block.appendChild(createEl('span', 'term-accent', 'UtkForceAI — Custom AI Assistant\n'));
+        block.appendChild(document.createTextNode('Stack   : FastAPI, RAG context retrieval, Gemini 2.5 Flash, OpenRouter, OpenAI\n'));
+        block.appendChild(document.createTextNode('Role    : Handles multimodal image + physics queries & runs inside Quantum Solver Pro\n'));
+        block.appendChild(document.createTextNode('Launch  : '));
+        block.appendChild(createLink('https://utkarshexperiment4-sys.github.io/UTKFORCEAI-/', 'https://utkarshexperiment4-sys.github.io/UTKFORCEAI-/'));
         appendLine(block);
         break;
       }
 
       case 'quantum': {
         const block = createEl('div', 'term-line');
-        block.appendChild(createEl('span', 'term-accent', 'QUANTUM SOLVER PRO // FLAGSHIP APPLICATION\n'));
-        block.appendChild(document.createTextNode('Status  : Ranked #1 organically on Google ("Quantum Solver Pro")\n'));
-        block.appendChild(document.createTextNode('Stack   : Zero-install browser-native web architecture\n'));
-        block.appendChild(document.createTextNode('Live    : '));
+        block.appendChild(createEl('span', 'term-accent', 'Quantum Solver Pro\n'));
+        block.appendChild(document.createTextNode('What    : Browser physics & math formula engine (40+ calculators + UtkForceAI widget)\n'));
+        block.appendChild(document.createTextNode('Rank    : #1 on Google for "Quantum Solver Pro"\n'));
+        block.appendChild(document.createTextNode('App     : '));
         block.appendChild(createLink('https://www.quantumsolverpro.gt.tc', 'https://www.quantumsolverpro.gt.tc'));
-        block.appendChild(document.createTextNode('\nVerify  : '));
-        block.appendChild(createLink('https://www.google.com/search?q=Quantum+Solver+Pro', 'Verify #1 Google Rank ↗'));
+        block.appendChild(document.createTextNode('\nGoogle  : '));
+        block.appendChild(createLink('https://www.google.com/search?q=Quantum+Solver+Pro', 'Verify #1 Rank ↗'));
+        appendLine(block);
+        break;
+      }
+
+      case 'chitrapat': {
+        const block = createEl('div', 'term-line');
+        block.appendChild(createEl('span', 'term-accent', 'Chitrapat — Cloud Video Platform (PWA)\n'));
+        block.appendChild(document.createTextNode('Stack   : Vanilla JS, Firebase Firestore, Cloudinary XHR upload + Service Worker\n'));
+        block.appendChild(document.createTextNode('Live    : '));
+        block.appendChild(createLink('https://utkarshexperiment4-sys.github.io/Chitrapat/', 'https://utkarshexperiment4-sys.github.io/Chitrapat/'));
+        appendLine(block);
+        break;
+      }
+
+      case 'clients':
+      case 'tent': {
+        const block = createEl('div', 'term-line');
+        block.appendChild(createEl('span', 'term-accent', 'Client & Web Builds (UT K4 Services)\n'));
+        block.appendChild(document.createTextNode('1. Tiwari Tent House (React + TypeScript + WhatsApp) -> '));
+        block.appendChild(createLink('https://tiwaritenthouse.vercel.app/', 'tiwaritenthouse.vercel.app ↗'));
+        block.appendChild(document.createTextNode('\n2. Samrat Ashoka – The Great (Static web archive)    -> '));
+        block.appendChild(createLink('https://utkarshexperiment4-sys.github.io/Samrat-Ashoka-/', 'Open Showcase ↗'));
         appendLine(block);
         break;
       }
 
       case 'projects': {
         const block = createEl('div', 'term-line');
-        block.appendChild(createEl('span', 'term-accent', 'SHIPPED PORTFOLIO ARTIFACTS:\n'));
-        block.appendChild(document.createTextNode('01. Quantum Solver Pro (#1 Google) -> '));
-        block.appendChild(createLink('https://www.quantumsolverpro.gt.tc', 'Launch App ↗'));
-        block.appendChild(document.createTextNode('\n02. Samrat Ashoka – The Great      -> '));
-        block.appendChild(createLink('https://utkarshexperiment4-sys.github.io/Samrat-Ashoka-/', 'Open Showcase ↗'));
-        block.appendChild(document.createTextNode('\n03. Telegram Automation Bot        -> Python + MongoDB + Render\n'));
-        block.appendChild(document.createTextNode('04. The Psychology of Indian Student -> '));
-        block.appendChild(createLink('./writing/#psychology-book', 'Book Hub →', false));
-        block.appendChild(document.createTextNode('\n05. Next-Gen Venture Lab           -> In Development'));
+        block.appendChild(createEl('span', 'term-accent', 'Shipped Work:\n'));
+        block.appendChild(document.createTextNode('1. UtkForceAI              -> '));
+        block.appendChild(createLink('https://utkarshexperiment4-sys.github.io/UTKFORCEAI-/', 'Launch ↗'));
+        block.appendChild(document.createTextNode('\n2. Quantum Solver Pro (#1) -> '));
+        block.appendChild(createLink('https://www.quantumsolverpro.gt.tc', 'Launch ↗'));
+        block.appendChild(document.createTextNode('\n3. Chitrapat Video PWA     -> '));
+        block.appendChild(createLink('https://utkarshexperiment4-sys.github.io/Chitrapat/', 'Open ↗'));
+        block.appendChild(document.createTextNode('\n4. Tiwari Tent House       -> '));
+        block.appendChild(createLink('https://tiwaritenthouse.vercel.app/', 'Open ↗'));
+        block.appendChild(document.createTextNode('\n5. Samrat Ashoka           -> '));
+        block.appendChild(createLink('https://utkarshexperiment4-sys.github.io/Samrat-Ashoka-/', 'Open ↗'));
+        block.appendChild(document.createTextNode('\n6. Telegram Render Bots    -> FastAPI / Python + MongoDB\n'));
+        block.appendChild(document.createTextNode('7. The Psychology of Indian Student -> '));
+        block.appendChild(createLink('./writing/#psychology-book', 'Book Page →', false));
         appendLine(block);
         break;
       }
@@ -138,7 +183,7 @@ function initTerminal() {
         const block = createEl('div', 'term-line');
         block.appendChild(
           document.createTextNode(
-            'Self-taught builder from Uttar Pradesh, India. Started writing production code inside Termux on Android without waiting for desktop hardware, shipped Quantum Solver Pro to #1 on Google, built cloud bots with Python & MongoDB, and authored The Psychology of Indian Student.\nRead full profile -> '
+            'I started building web apps and Python bots on an Android phone in Termux—fixing circuits and hardware when things broke offline, and shipping web tools online. Read more -> '
           )
         );
         block.appendChild(createLink('#biography', '#biography ↓', false));
@@ -149,11 +194,11 @@ function initTerminal() {
       case 'skills': {
         printText(
           [
-            'TECHNICAL CAPABILITY MATRIX:',
-            'Frontend & Semantics  [██████████] HTML5 • CSS3 • ES2024',
-            'Technical SEO & Speed [██████████] Core Web Vitals • JSON-LD',
-            'Python & MongoDB Bots [█████████░] Telegram API • Render',
-            'Termux & Git Workflow [██████████] Linux CLI • GitHub Pages'
+            'Tools & Stack:',
+            'Frontend   : HTML5, CSS3, Vanilla JS, React, TypeScript, PWAs',
+            'AI & Data  : FastAPI, RAG, Gemini / OpenRouter APIs, scikit-learn, MongoDB, Firestore',
+            'Automation : Python, Telegram Bot API, Node.js, Render',
+            'Workflow   : Termux (Android Linux), Git, GitHub, Cloudflare Workers, Vercel, Hardware repair'
           ].join('\n')
         );
         break;
@@ -161,10 +206,10 @@ function initTerminal() {
 
       case 'book': {
         const block = createEl('div', 'term-line');
-        block.appendChild(createEl('span', 'term-accent', 'THE PSYCHOLOGY OF INDIAN STUDENT (2026)\n'));
+        block.appendChild(createEl('span', 'term-accent', 'The Psychology of Indian Student\n'));
         block.appendChild(
           document.createTextNode(
-            'Author : Utkarsh Maurya\nFocus  : Exam pressure, comparison loops, self-doubt & mental clarity.\nRead   : '
+            'A look at exam stress, coaching pressure, comparison, and staying sane as a student in India.\nRead overview -> '
           )
         );
         block.appendChild(createLink('./writing/#psychology-book', './writing/#psychology-book →', false));
@@ -172,43 +217,26 @@ function initTerminal() {
         break;
       }
 
-      case 'seo': {
-        const canonical = document.querySelector('link[rel="canonical"]')?.href || location.href;
-        const imgCount = document.querySelectorAll('img').length;
-        let nodes = 0;
-        document.querySelectorAll('script[type="application/ld+json"]').forEach((s) => {
-          try {
-            const j = JSON.parse(s.textContent || '{}');
-            nodes += Array.isArray(j['@graph']) ? j['@graph'].length : 1;
-          } catch {
-            // ignore
-          }
-        });
-        printText(
-          [
-            'LIVE ON-PAGE SEO DIAGNOSTIC:',
-            `Canonical   : ${canonical}`,
-            `JSON-LD     : ${nodes} active @graph entities`,
-            `Zero-Photo  : ${imgCount === 0 ? 'PASS (0 <img> tags)' : `${imgCount} <img> found`}`,
-            `H1 Count    : ${document.querySelectorAll('h1').length} (Single H1 verified)`
-          ].join('\n')
-        );
+      case 'contact': {
+        const block = createEl('div', 'term-line');
+        block.appendChild(document.createTextNode('Direct Telegram bot relay is wired below at '));
+        block.appendChild(createLink('#contact', '#contact ↓', false));
+        appendLine(block);
+        document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
         break;
       }
 
       case 'neofetch': {
-        const ua = navigator.platform || 'Web Client';
         const vp = `${window.innerWidth}x${window.innerHeight}`;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const host = navigator.platform || 'Browser';
         printText(
           [
             ' _   _ __  __    utkarsh@termux',
             '| | | |  \\/  |   --------------',
-            '| |_| | |\\/| |   Entity  : Utkarsh Maurya',
-            ' \\___/|_|  |_|   Region  : Uttar Pradesh, IN',
-            `                 Viewport: ${vp} @ ${dpr}x`,
-            `                 Host OS : ${ua}`,
-            '                 Rank #1 : quantumsolverpro.gt.tc'
+            '| |_| | |\\/| |   Base     : Uttar Pradesh, IN',
+            ' \\___/|_|  |_|   Projects : UtkForceAI, Quantum Solver Pro, Chitrapat',
+            `                 Viewport : ${vp} (${host})`,
+            '                 Contact  : Telegram bot ready (#contact)'
           ].join('\n'),
           'term-line term-accent'
         );
@@ -217,12 +245,12 @@ function initTerminal() {
 
       case 'clear': {
         output.innerHTML = '';
-        printText('Terminal cleared. Type "help" for available commands.', 'term-line term-muted');
+        printText('Cleared. Type "help" for commands.', 'term-line term-muted');
         break;
       }
 
       default: {
-        printText(`zsh: command not found: ${cmd}. Type "help" to list valid commands.`, 'term-line term-muted');
+        printText(`command not found: ${cmd}. Try "help".`, 'term-line term-muted');
       }
     }
   }
@@ -260,20 +288,17 @@ function initTerminal() {
 
   document.querySelectorAll('[data-term-cmd]').forEach((chip) => {
     chip.addEventListener('click', () => {
-      const cmd = chip.dataset.termCmd;
-      runCommand(cmd);
+      runCommand(chip.dataset.termCmd);
       input.focus({ preventScroll: true });
     });
   });
 
-  // Non-blocking boot typing sequence (never steals focus)
+  // Quick non-blocking boot output
   const bootCmd = 'whoami';
-  let idx = 0;
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     runCommand(bootCmd, true);
   } else {
-    printText('// Initializing Termux interactive session...', 'term-line term-muted');
+    let idx = 0;
     const timer = setInterval(() => {
       idx++;
       input.value = bootCmd.slice(0, idx);
@@ -282,9 +307,9 @@ function initTerminal() {
         setTimeout(() => {
           input.value = '';
           runCommand(bootCmd, true);
-        }, 160);
+        }, 120);
       }
-    }, 65);
+    }, 50);
   }
 }
 

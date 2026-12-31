@@ -1,27 +1,43 @@
 {
-  "baseUrl": "https://utkarshexperiment4-sys.github.io/utkarsh-maurya",
+  "baseUrl": "https://www.utkarshmaurya.workers.dev",
   "siteName": "Utkarsh Maurya",
   "personName": "Utkarsh Maurya",
   "alternateName": "Naman Maurya",
-  "jobTitle": "Web Developer, Systems Builder & Author",
+  "jobTitle": "Web Developer, AI & Systems Builder, Author",
   "region": "Uttar Pradesh",
   "country": "IN",
   "countryName": "India",
+  "utkforceAiUrl": "https://utkarshexperiment4-sys.github.io/UTKFORCEAI-/",
   "flagshipProjectUrl": "https://www.quantumsolverpro.gt.tc",
+  "chitrapatUrl": "https://utkarshexperiment4-sys.github.io/Chitrapat/",
+  "tiwariTentHouseUrl": "https://tiwaritenthouse.vercel.app/",
   "samratAshokaUrl": "https://utkarshexperiment4-sys.github.io/Samrat-Ashoka-/",
+  "contactEndpoint": "https://my-sweet-brother.onrender.com/submit",
+  "analyticsEndpoint": "",
+  "googleSiteVerification": "",
+  "gaMeasurementId": "",
+  "adsenseClientId": "",
+  "adsenseSlots": {
+    "writingTop": "",
+    "writingBottom": ""
+  },
   "githubHandle": "utkarshexperiment4-sys",
   "githubUrl": "https://github.com/utkarshexperiment4-sys",
-  "email": "",
+  "instagramUrl": "https://www.instagram.com/utkarsh16144",
   "socialProfiles": [
     "https://github.com/utkarshexperiment4-sys",
-    "https://www.quantumsolverpro.gt.tc"
+    "https://utkarshexperiment4-sys.github.io/UTKFORCEAI-/",
+    "https://www.quantumsolverpro.gt.tc",
+    "https://utkarshexperiment4-sys.github.io/Chitrapat/",
+    "https://tiwaritenthouse.vercel.app/",
+    "https://utkarshexperiment4-sys.github.io/Samrat-Ashoka-/",
+    "https://www.instagram.com/utkarsh16144"
   ],
   "optionalProfiles": {
-    "instagram": "",
     "linkedin": "",
     "medium": "",
     "devto": "",
     "youtube": ""
   },
-  "lastModified": "2026-12-30"
+  "lastModified": "2026-12-31"
 }

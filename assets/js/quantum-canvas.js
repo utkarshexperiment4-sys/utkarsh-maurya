@@ -1,5 +1,5 @@
-// Hero Quantum Field & Vector Lattice Canvas
-// Capped DPR (<=2), viewport-scaled node density, IntersectionObserver & visibility pausing, reduced-motion static frame
+// Calm Subtle Hero Lattice Canvas
+// Capped DPR (<=2), viewport-scaled nodes, IntersectionObserver & visibility pausing, reduced-motion static frame
 
 (function initQuantumCanvas() {
   const canvas = document.getElementById('quantum-canvas');
@@ -14,21 +14,19 @@
   let nodes = [];
   let rafId = null;
   let isVisible = true;
-  let scrollBoost = 0;
   const pointer = { x: -9999, y: -9999, active: false };
 
   function buildNodes() {
-    const isMobile = width < 768;
-    const count = isMobile ? 18 : 40;
+    const count = width < 768 ? 16 : 32;
     nodes = [];
     for (let i = 0; i < count; i++) {
       nodes.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.34,
-        vy: (Math.random() - 0.5) * 0.34,
-        r: Math.random() * 1.6 + 1.1,
-        accent: i % 5 === 0 ? 'emerald' : i % 3 === 0 ? 'indigo' : 'cyan'
+        vx: (Math.random() - 0.5) * 0.24,
+        vy: (Math.random() - 0.5) * 0.24,
+        r: Math.random() * 1.3 + 0.9,
+        accent: i % 4 === 0 ? 'sky' : 'slate'
       });
     }
   }
@@ -42,44 +40,26 @@
     canvas.height = height * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     buildNodes();
-    if (reducedMotion.matches) {
-      drawFrame(0);
-    }
-  }
-
-  function drawOrbitalCurves(phase) {
-    ctx.save();
-    for (let w = 0; w < 3; w++) {
-      ctx.beginPath();
-      const baseY = height * (0.28 + w * 0.22);
-      const amp = 22 + w * 8;
-      for (let x = 0; x <= width; x += 24) {
-        const y =
-          baseY +
-          Math.sin(x * 0.0055 + phase * (0.6 + w * 0.22) + w * 1.4) * amp +
-          Math.cos(x * 0.0028 - phase * 0.35) * 10;
-        if (x === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.strokeStyle =
-        w === 0
-          ? 'rgba(0, 240, 255, 0.09)'
-          : w === 1
-            ? 'rgba(99, 102, 241, 0.08)'
-            : 'rgba(16, 185, 129, 0.06)';
-      ctx.lineWidth = 1.15;
-      ctx.stroke();
-    }
-    ctx.restore();
+    if (reducedMotion.matches) drawFrame(0);
   }
 
   function drawFrame(timeMs) {
     ctx.clearRect(0, 0, width, height);
-    const phase = timeMs * 0.001;
-    drawOrbitalCurves(phase);
+    const maxDist = width < 768 ? 110 : 140;
 
-    const maxDist = width < 768 ? 115 : 145;
-    const speedScale = 1 + scrollBoost;
+    // Gentle horizon guide wave
+    ctx.save();
+    ctx.beginPath();
+    const phase = timeMs * 0.0005;
+    for (let x = 0; x <= width; x += 28) {
+      const y = height * 0.52 + Math.sin(x * 0.0045 + phase) * 20;
+      if (x === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.restore();
 
     for (let i = 0; i < nodes.length; i++) {
       const n = nodes[i];
@@ -88,16 +68,15 @@
           const dx = pointer.x - n.x;
           const dy = pointer.y - n.y;
           const d2 = dx * dx + dy * dy;
-          if (d2 > 25 && d2 < 26000) {
-            const pull = 0.00025;
-            n.vx += dx * pull;
-            n.vy += dy * pull;
+          if (d2 > 36 && d2 < 24000) {
+            n.vx += dx * 0.00018;
+            n.vy += dy * 0.00018;
           }
         }
         n.vx *= 0.992;
         n.vy *= 0.992;
-        n.x += n.vx * speedScale;
-        n.y += n.vy * speedScale;
+        n.x += n.vx;
+        n.y += n.vy;
 
         if (n.x < 0) n.x = width;
         else if (n.x > width) n.x = 0;
@@ -107,13 +86,11 @@
 
       for (let j = i + 1; j < nodes.length; j++) {
         const m = nodes[j];
-        const dx = n.x - m.x;
-        const dy = n.y - m.y;
-        const dist = Math.hypot(dx, dy);
+        const dist = Math.hypot(n.x - m.x, n.y - m.y);
         if (dist < maxDist) {
-          const alpha = (1 - dist / maxDist) * 0.16;
-          ctx.strokeStyle = `rgba(0, 240, 255, ${alpha.toFixed(3)})`;
-          ctx.lineWidth = 0.9;
+          const alpha = (1 - dist / maxDist) * 0.14;
+          ctx.strokeStyle = `rgba(148, 163, 184, ${alpha.toFixed(3)})`;
+          ctx.lineWidth = 0.85;
           ctx.beginPath();
           ctx.moveTo(n.x, n.y);
           ctx.lineTo(m.x, m.y);
@@ -123,16 +100,9 @@
 
       ctx.beginPath();
       ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-      ctx.fillStyle =
-        n.accent === 'emerald'
-          ? 'rgba(16, 185, 129, 0.55)'
-          : n.accent === 'indigo'
-            ? 'rgba(99, 102, 241, 0.55)'
-            : 'rgba(0, 240, 255, 0.55)';
+      ctx.fillStyle = n.accent === 'sky' ? 'rgba(56, 189, 248, 0.45)' : 'rgba(148, 163, 184, 0.35)';
       ctx.fill();
     }
-
-    scrollBoost *= 0.92;
   }
 
   function loop(ts) {
@@ -149,9 +119,7 @@
       drawFrame(0);
       return;
     }
-    if (!rafId && isVisible && !document.hidden) {
-      rafId = requestAnimationFrame(loop);
-    }
+    if (!rafId && isVisible && !document.hidden) rafId = requestAnimationFrame(loop);
   }
 
   function stop() {
@@ -162,56 +130,28 @@
   }
 
   let resizeTimer = null;
-  window.addEventListener(
-    'resize',
-    () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(resize, 140);
-    },
-    { passive: true }
-  );
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(resize, 140);
+  }, { passive: true });
 
   const heroSection = canvas.parentElement;
   if (heroSection && window.matchMedia('(pointer: fine)').matches) {
-    heroSection.addEventListener(
-      'pointermove',
-      (e) => {
-        const rect = canvas.getBoundingClientRect();
-        pointer.x = e.clientX - rect.left;
-        pointer.y = e.clientY - rect.top;
-        pointer.active = true;
-      },
-      { passive: true }
-    );
-    heroSection.addEventListener(
-      'pointerleave',
-      () => {
-        pointer.active = false;
-      },
-      { passive: true }
-    );
+    heroSection.addEventListener('pointermove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = e.clientX - rect.left;
+      pointer.y = e.clientY - rect.top;
+      pointer.active = true;
+    }, { passive: true });
+    heroSection.addEventListener('pointerleave', () => { pointer.active = false; }, { passive: true });
   }
 
-  let lastScrollY = window.scrollY;
-  window.addEventListener(
-    'scroll',
-    () => {
-      const delta = Math.abs(window.scrollY - lastScrollY);
-      lastScrollY = window.scrollY;
-      scrollBoost = Math.min(2.4, delta * 0.04);
-    },
-    { passive: true }
-  );
-
   if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        isVisible = entries[0]?.isIntersecting ?? true;
-        if (isVisible) start();
-        else stop();
-      },
-      { threshold: 0.02 }
-    );
+    const io = new IntersectionObserver((entries) => {
+      isVisible = entries[0]?.isIntersecting ?? true;
+      if (isVisible) start();
+      else stop();
+    }, { threshold: 0.02 });
     io.observe(canvas.parentElement);
   }
 

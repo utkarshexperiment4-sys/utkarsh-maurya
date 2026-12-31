@@ -365,70 +365,66 @@ function generateOgCard() {
   const W = 1200;
   const H = 630;
   const c = new Canvas2D(W, H);
-  c.fillBg(3, 3, 5);
+  c.fillBg(5, 5, 8);
 
-  // Atmospheric obsidian lighting
-  c.radialGlow(210, 140, 480, 99, 102, 241, 0.22);
-  c.radialGlow(980, 460, 460, 0, 240, 255, 0.14);
-  c.radialGlow(980, 140, 320, 16, 185, 129, 0.08);
+  // Subtle calm atmospheric lighting
+  c.radialGlow(200, 130, 440, 56, 189, 248, 0.12);
+  c.radialGlow(980, 470, 420, 16, 185, 129, 0.09);
 
-  // Subtle architectural vector grid lines
+  // Fine architectural grid lines
   for (let gx = 96; gx < W; gx += 96) {
-    c.strokeCapsule(gx, 32, gx, H - 32, 0.5, 255, 255, 255, 0.035);
+    c.strokeCapsule(gx, 32, gx, H - 32, 0.5, 255, 255, 255, 0.028);
   }
   for (let gy = 96; gy < H; gy += 96) {
-    c.strokeCapsule(32, gy, W - 32, gy, 0.5, 255, 255, 255, 0.035);
+    c.strokeCapsule(32, gy, W - 32, gy, 0.5, 255, 255, 255, 0.028);
   }
 
-  // Outer obsidian precision card frame
-  c.fillRoundRect(42, 42, W - 84, H - 84, 22, 10, 10, 16, 0.84);
-  c.strokeRoundRect(42, 42, W - 84, H - 84, 22, 1.5, 255, 255, 255, 0.16);
+  // Outer card frame
+  c.fillRoundRect(42, 42, W - 84, H - 84, 20, 12, 12, 18, 0.88);
+  c.strokeRoundRect(42, 42, W - 84, H - 84, 20, 1.5, 255, 255, 255, 0.14);
 
-  // Quantum harmonic waveform decoration on right side
-  for (let wave = 0; wave < 3; wave++) {
+  // Subtle clean waveform motif
+  for (let wave = 0; wave < 2; wave++) {
     const pts = [];
-    const baseY = 265 + wave * 34;
+    const baseY = 278 + wave * 34;
     const steps = 110;
     for (let t = 0; t <= steps; t++) {
-      const px = 758 + (t / steps) * 356;
-      const py = baseY + Math.sin((t / steps) * Math.PI * 4.5 + wave * 1.1) * (22 - wave * 4);
+      const px = 770 + (t / steps) * 344;
+      const py = baseY + Math.sin((t / steps) * Math.PI * 3.5 + wave * 1.1) * (18 - wave * 5);
       pts.push([px, py]);
     }
-    const col = wave === 0 ? [0, 240, 255] : wave === 1 ? [16, 185, 129] : [99, 102, 241];
-    c.strokePolyline(pts, 1.55, col[0], col[1], col[2], 0.42 - wave * 0.08);
-    c.fillCircle(pts[28][0], pts[28][1], 3.2, col[0], col[1], col[2], 0.75);
-    c.fillCircle(pts[82][0], pts[82][1], 3.2, col[0], col[1], col[2], 0.75);
+    const col = wave === 0 ? [56, 189, 248] : [16, 185, 129];
+    c.strokePolyline(pts, 1.4, col[0], col[1], col[2], 0.34 - wave * 0.08);
   }
 
-  // Top row: UM Monogram + Location Signal
-  drawMonogram(c, 84, 86, 86);
-  drawText(c, 'UTTAR PRADESH, INDIA', 194, 118, 13, 18, 5, 1.5, 168, 174, 192, 0.9);
+  // Top row: UM Monogram + Location
+  drawMonogram(c, 84, 86, 82);
+  drawText(c, 'UTTAR PRADESH, INDIA', 190, 118, 12.5, 17, 4.5, 1.45, 168, 174, 192, 0.9);
 
-  // Emerald Rank #1 Verification Pill on Top Right (measured width so zero overflow)
-  const pillText = 'GOOGLE #1: QUANTUM SOLVER PRO';
+  // Top-right badge
+  const pillText = 'WEB • AI • AUTOMATION';
   const pillCharW = 10;
-  const pillTrack = 2.8;
+  const pillTrack = 3;
   const pillTextW = measureText(pillText, pillCharW, pillTrack);
-  const pillW = Math.round(pillTextW + 62);
+  const pillW = Math.round(pillTextW + 52);
   const pillX = 1114 - pillW;
-  c.fillRoundRect(pillX, 96, pillW, 44, 22, 16, 185, 129, 0.14);
-  c.strokeRoundRect(pillX, 96, pillW, 44, 22, 1.2, 16, 185, 129, 0.48);
-  c.fillCircle(pillX + 24, 118, 5.2, 16, 185, 129, 1);
-  drawText(c, pillText, pillX + 42, 111, pillCharW, 14, pillTrack, 1.35, 110, 231, 183, 1);
+  c.fillRoundRect(pillX, 96, pillW, 42, 21, 56, 189, 248, 0.1);
+  c.strokeRoundRect(pillX, 96, pillW, 42, 21, 1.1, 56, 189, 248, 0.36);
+  drawText(c, pillText, pillX + 26, 110, pillCharW, 14, pillTrack, 1.35, 186, 230, 253, 1);
 
-  // Monumental Primary Title: UTKARSH MAURYA
+  // Primary Title: UTKARSH MAURYA
   drawText(c, 'UTKARSH', 86, 226, 52, 66, 12, 4.4, 245, 245, 247, 1);
-  drawText(c, 'MAURYA', 86, 314, 52, 66, 12, 4.4, 0, 240, 255, 1);
+  drawText(c, 'MAURYA', 86, 314, 52, 66, 12, 4.4, 56, 189, 248, 1);
 
-  // Positioning Subhead
-  drawText(c, 'WEB DEVELOPER • BUILDER • AUTHOR', 88, 422, 16, 22, 5.5, 1.9, 212, 214, 226, 0.95);
+  // Subhead
+  drawText(c, 'WEB DEVELOPER • AI • SYSTEMS BUILDER • AUTHOR', 88, 420, 14, 19, 4.2, 1.75, 212, 214, 226, 0.95);
 
   // Divider hairline
   c.strokeCapsule(86, 474, W - 86, 474, 0.6, 255, 255, 255, 0.12);
 
-  // Bottom Proof Line & Domain
-  drawText(c, 'CREATOR OF QUANTUM SOLVER PRO (#1 ON GOOGLE)', 88, 502, 13.5, 19, 4, 1.6, 16, 185, 129, 0.96);
-  drawText(c, 'WWW.QUANTUMSOLVERPRO.GT.TC', 88, 538, 12, 16, 4, 1.35, 148, 156, 178, 0.9);
+  // Balanced portfolio line & live domain
+  drawText(c, 'UTKFORCEAI • QUANTUM SOLVER PRO • CHITRAPAT', 88, 502, 13, 18, 4, 1.5, 16, 185, 129, 0.96);
+  drawText(c, 'WWW.UTKARSHMAURYA.WORKERS.DEV', 88, 538, 12, 16, 4, 1.35, 148, 156, 178, 0.92);
 
   const outPath = path.join(OUT_DIR, 'og-card.png');
   fs.writeFileSync(outPath, encodePNG(W, H, c.buf));

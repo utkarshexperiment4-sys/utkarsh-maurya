@@ -7,68 +7,102 @@ const NODES = [
     id: 'utkarsh',
     label: 'Utkarsh Maurya',
     short: 'UM',
-    role: 'Central Entity • Web Developer & Author',
-    category: 'PRIMARY ENTITY',
+    role: 'Web Developer, AI & Systems Builder',
+    category: 'DEVELOPER',
     x: 340,
     y: 210,
-    r: 34,
-    color: '#00f0ff',
+    r: 33,
+    color: '#38bdf8',
     summary:
-      'Self-taught developer, systems builder, and author from Uttar Pradesh, India (also known as Naman Maurya). Engineers high-speed browser utilities, cloud automation bots, and technical SEO architectures.',
-    tags: ['Uttar Pradesh, IN', 'First Principles', 'Systems Builder'],
-    ctaText: 'Read Full Biography',
+      'Self-taught builder from Uttar Pradesh, India (also known as Naman Maurya). Builds fast web apps, AI assistants, Telegram bots, and repairs electronics/hardware.',
+    tags: ['Uttar Pradesh, IN', 'Termux CLI', 'Hardware & Software'],
+    ctaText: 'Read Biography',
     ctaHref: './about/',
     external: false
+  },
+  {
+    id: 'utkforce',
+    label: 'UtkForceAI',
+    short: 'AI',
+    role: 'Custom AI Assistant (RAG + Multimodal)',
+    category: 'AI PLATFORM',
+    x: 155,
+    y: 92,
+    r: 26,
+    color: '#38bdf8',
+    summary:
+      'FastAPI AI assistant supporting RAG context retrieval, image + text prompts, Gemini 2.5 Flash, OpenRouter open models, and OpenAI. Embedded directly inside Quantum Solver Pro.',
+    tags: ['FastAPI', 'RAG', 'Gemini / OpenRouter'],
+    ctaText: 'Launch UtkForceAI ↗',
+    ctaHref: 'https://utkarshexperiment4-sys.github.io/UTKFORCEAI-/',
+    external: true
   },
   {
     id: 'quantum',
     label: 'Quantum Solver Pro',
     short: '#1',
-    role: 'Flagship Web App • #1 on Google',
-    category: 'RANKED #1 GOOGLE',
-    x: 155,
-    y: 95,
-    r: 26,
+    role: 'Physics & Formula Engine (#1 Google)',
+    category: 'WEB APP',
+    x: 520,
+    y: 92,
+    r: 25,
     color: '#10b981',
     summary:
-      'Browser-native physics and scientific calculation web application engineered from scratch. Achieved the #1 organic Google ranking for "Quantum Solver Pro".',
-    tags: ['www.quantumsolverpro.gt.tc', '#1 Google Rank', 'Zero Install'],
-    ctaText: 'Launch Quantum Solver Pro ↗',
+      'Browser-based physics and math calculator with 40+ formulas and the embedded UtkForceAI Physics Assistant. Ranks #1 organically on Google.',
+    tags: ['40+ Formulas', '#1 on Google', 'Zero Install'],
+    ctaText: 'Open Quantum Solver Pro ↗',
     ctaHref: 'https://www.quantumsolverpro.gt.tc',
     external: true
   },
   {
-    id: 'ashoka',
-    label: 'Samrat Ashoka',
-    short: 'SA',
-    role: 'Historical Digital Showcase',
-    category: 'GITHUB PAGES',
-    x: 525,
-    y: 92,
+    id: 'chitrapat',
+    label: 'Chitrapat',
+    short: 'VID',
+    role: 'Cloud Video Hosting PWA',
+    category: 'CLOUD PWA',
+    x: 565,
+    y: 225,
+    r: 24,
+    color: '#38bdf8',
+    summary:
+      'Mobile-friendly video upload and playback platform using Firebase Firestore for live metadata sync and Cloudinary XHR uploads with speed and progress feedback.',
+    tags: ['PWA', 'Firebase Firestore', 'Cloudinary XHR'],
+    ctaText: 'Open Chitrapat ↗',
+    ctaHref: 'https://utkarshexperiment4-sys.github.io/Chitrapat/',
+    external: true
+  },
+  {
+    id: 'clients',
+    label: 'Tiwari Tent House',
+    short: 'WEB',
+    role: 'Client Work (UT K4 Services)',
+    category: 'CLIENT BUILD',
+    x: 510,
+    y: 345,
     r: 23,
     color: '#f59e0b',
     summary:
-      'Structured historical showcase presenting the legacy and edicts of Emperor Ashoka through semantic HTML5, clean editorial prose, and GitHub Pages deployment.',
-    tags: ['HTML5', 'CSS3', 'GitHub Pages'],
-    ctaText: 'Open Samrat Ashoka ↗',
-    ctaHref: 'https://utkarshexperiment4-sys.github.io/Samrat-Ashoka-/',
+      'Live business website built under UT K4 Services using React and TypeScript with service showcase galleries and instant WhatsApp booking.',
+    tags: ['React + TS', 'Vercel', 'UT K4 Services'],
+    ctaText: 'Visit Tiwari Tent House ↗',
+    ctaHref: 'https://tiwaritenthouse.vercel.app/',
     external: true
   },
   {
     id: 'telegram',
-    label: 'Telegram Bot',
+    label: 'Telegram Bots',
     short: 'BOT',
-    role: 'Cloud Automation Architecture',
-    category: 'PYTHON + MONGODB',
-    x: 560,
-    y: 230,
+    role: 'Python / FastAPI + MongoDB on Render',
+    category: 'AUTOMATION',
+    x: 340,
+    y: 358,
     r: 23,
-    color: '#6366f1',
+    color: '#818cf8',
     summary:
-      'Automated Telegram bot engineered in Python with persistent MongoDB document storage and continuous deployment on Render.',
-    tags: ['Python', 'Telegram Bot API', 'MongoDB', 'Render'],
-    ctaText: 'View Architecture Case Study',
-    ctaHref: './projects/#telegram-bot',
+      'Automated Telegram bots and form-relay services running Python/FastAPI and MongoDB on Render—including the live contact relay wired into this site.',
+    tags: ['Python', 'FastAPI', 'MongoDB', 'Render'],
+    ctaText: 'Message via Bot ↓',
+    ctaHref: '#contact',
     external: false
   },
   {
@@ -76,83 +110,48 @@ const NODES = [
     label: 'Psychology Book',
     short: 'BK',
     role: 'The Psychology of Indian Student',
-    category: 'AUTHORSHIP',
-    x: 505,
-    y: 345,
-    r: 24,
+    category: 'WRITING',
+    x: 170,
+    y: 342,
+    r: 23,
     color: '#10b981',
     summary:
-      'Authored book examining academic mindset, competitive exam conditioning, comparison loops, and student psychological resilience in India.',
-    tags: ['Book', '2026', 'Student Mindset'],
-    ctaText: 'Explore Book Overview',
+      'Book and essays on student mindset, exam stress, coaching pressure, and building genuine focus without burning out.',
+    tags: ['Book', 'Student Mindset', 'Essays'],
+    ctaText: 'Read Overview',
     ctaHref: './writing/#psychology-book',
     external: false
   },
   {
-    id: 'frontend',
-    label: 'Frontend & SEO',
-    short: 'SEO',
-    role: 'Zero-Framework Architecture & Core Web Vitals',
-    category: 'WEB STANDARDS',
-    x: 135,
-    y: 240,
-    r: 23,
-    color: '#00f0ff',
-    summary:
-      'Handcrafted semantic HTML5, fluid CSS tokens, modular ES2024 JavaScript, entity-linked JSON-LD Knowledge Graphs, and Core Web Vitals optimization.',
-    tags: ['CLS 0.000', 'JSON-LD @graph', 'WCAG 2.2 AA'],
-    ctaText: 'Read SEO Essay',
-    ctaHref: './writing/#article-seo',
-    external: false
-  },
-  {
-    id: 'backend',
-    label: 'Python & MongoDB',
-    short: 'DB',
-    role: 'Backend Scripting & Persistence',
-    category: 'DATA & APIs',
-    x: 340,
-    y: 356,
-    r: 22,
-    color: '#6366f1',
-    summary:
-      'Stateless Python services paired with MongoDB schema modeling, REST endpoints, and reliable cloud deployments.',
-    tags: ['Python 3', 'MongoDB', 'REST APIs'],
-    ctaText: 'See Backend Case Study',
-    ctaHref: './projects/#telegram-bot',
-    external: false
-  },
-  {
     id: 'termux',
-    label: 'Termux CLI',
+    label: 'Termux & Hardware',
     short: 'CLI',
-    role: 'Mobile-First Linux Engineering Workflow',
-    category: 'LINUX ON ANDROID',
-    x: 185,
-    y: 345,
-    r: 23,
-    color: '#00f0ff',
+    role: 'Mobile CLI + Electronics Tinkering',
+    category: 'FOUNDATION',
+    x: 120,
+    y: 225,
+    r: 22,
+    color: '#94a3b8',
     summary:
-      'Complete command-line software engineering inside Termux on Android—Git, Python, Node.js, local HTTP servers, and cloud shipping without a workstation.',
-    tags: ['Termux', 'Git CLI', 'Linux'],
-    ctaText: 'Read Termux Guide',
-    ctaHref: './writing/#article-termux',
+      'Shipping production code directly from Termux on Android alongside practical electronics repair and circuit debugging.',
+    tags: ['Termux', 'Git', 'Circuit Repair'],
+    ctaText: 'Read Story',
+    ctaHref: './about/',
     external: false
   }
 ];
 
 const EDGES = [
+  ['utkarsh', 'utkforce'],
   ['utkarsh', 'quantum'],
-  ['utkarsh', 'ashoka'],
+  ['utkarsh', 'chitrapat'],
+  ['utkarsh', 'clients'],
   ['utkarsh', 'telegram'],
   ['utkarsh', 'book'],
-  ['utkarsh', 'frontend'],
-  ['utkarsh', 'backend'],
   ['utkarsh', 'termux'],
-  ['quantum', 'frontend'],
-  ['telegram', 'backend'],
-  ['termux', 'frontend'],
-  ['termux', 'backend']
+  ['utkforce', 'quantum'],
+  ['termux', 'telegram'],
+  ['termux', 'chitrapat']
 ];
 
 function svgEl(tag, attrs = {}) {
@@ -177,7 +176,7 @@ function initKnowledgeGraph() {
   }));
   const byId = new Map(state.map((n) => [n.id, n]));
 
-  let selectedId = 'quantum';
+  let selectedId = 'utkforce';
   let draggingId = null;
   let settleRaf = null;
 
@@ -200,11 +199,11 @@ function initKnowledgeGraph() {
     const top = document.createElement('div');
     const kicker = document.createElement('span');
     kicker.className = 'signal-kicker';
-    kicker.textContent = `NODE // ${node.category}`;
+    kicker.textContent = node.category;
     top.appendChild(kicker);
 
     const title = document.createElement('h3');
-    title.style.marginTop = '0.55rem';
+    title.style.marginTop = '0.5rem';
     title.textContent = node.label;
     top.appendChild(title);
 
@@ -217,13 +216,13 @@ function initKnowledgeGraph() {
     top.appendChild(role);
 
     const desc = document.createElement('p');
-    desc.style.marginTop = '0.85rem';
+    desc.style.marginTop = '0.8rem';
     desc.textContent = node.summary;
     top.appendChild(desc);
 
     const tagRow = document.createElement('div');
     tagRow.className = 'tag-row';
-    tagRow.style.marginTop = '1rem';
+    tagRow.style.marginTop = '0.9rem';
     node.tags.forEach((t) => {
       const pill = document.createElement('span');
       pill.className = 'tag-pill';
@@ -235,7 +234,7 @@ function initKnowledgeGraph() {
     const bottom = document.createElement('div');
     bottom.style.display = 'flex';
     bottom.style.flexDirection = 'column';
-    bottom.style.gap = '0.75rem';
+    bottom.style.gap = '0.65rem';
 
     const cta = document.createElement('a');
     cta.className = 'btn btn-primary';
@@ -251,7 +250,7 @@ function initKnowledgeGraph() {
     hint.style.fontFamily = 'var(--font-mono)';
     hint.style.fontSize = '0.75rem';
     hint.style.color = 'var(--text-muted)';
-    hint.textContent = 'Tip: Click, Tab, or drag any graph node to inspect connections.';
+    hint.textContent = 'Click or drag any node to see how projects connect.';
     bottom.appendChild(hint);
 
     inspector.appendChild(top);
@@ -263,7 +262,7 @@ function initKnowledgeGraph() {
       const a = byId.get(edge.aId);
       const b = byId.get(edge.bId);
       const mx = (a.x + b.x) / 2;
-      const my = (a.y + b.y) / 2 - 18;
+      const my = (a.y + b.y) / 2 - 16;
       edge.el.setAttribute('d', `M ${a.x.toFixed(1)} ${a.y.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`);
 
       const connected = edge.aId === selectedId || edge.bId === selectedId;
@@ -283,9 +282,7 @@ function initKnowledgeGraph() {
       g.setAttribute('transform', `translate(${n.x.toFixed(1)}, ${n.y.toFixed(1)})`);
       g.classList.toggle('is-dimmed', !neighborIds.has(n.id));
       const ring = g.querySelector('.kg-ring');
-      if (ring) {
-        ring.setAttribute('stroke-width', n.id === selectedId ? '2.8' : '1.4');
-      }
+      if (ring) ring.setAttribute('stroke-width', n.id === selectedId ? '2.5' : '1.4');
     }
   }
 
@@ -320,11 +317,8 @@ function initKnowledgeGraph() {
         }
       }
       updateGeometry();
-      if (moving || draggingId) {
-        settleRaf = requestAnimationFrame(step);
-      } else {
-        settleRaf = null;
-      }
+      if (moving || draggingId) settleRaf = requestAnimationFrame(step);
+      else settleRaf = null;
     };
     settleRaf = requestAnimationFrame(step);
   }
@@ -333,10 +327,7 @@ function initKnowledgeGraph() {
     const rect = svg.getBoundingClientRect();
     const x = ((clientX - rect.left) / (rect.width || 1)) * 680;
     const y = ((clientY - rect.top) / (rect.height || 1)) * 420;
-    return {
-      x: Math.max(42, Math.min(638, x)),
-      y: Math.max(42, Math.min(378, y))
-    };
+    return { x: Math.max(42, Math.min(638, x)), y: Math.max(42, Math.min(378, y)) };
   }
 
   for (const n of state) {
@@ -347,33 +338,26 @@ function initKnowledgeGraph() {
       'aria-label': `${n.label}: ${n.role}`
     });
 
-    const glow = svgEl('circle', {
-      r: n.r + 7,
-      fill: n.color,
-      'fill-opacity': '0.12'
-    });
+    const glow = svgEl('circle', { r: n.r + 5, fill: n.color, 'fill-opacity': '0.09' });
     const body = svgEl('circle', {
       class: 'kg-ring',
       r: n.r,
       fill: '#0e0e14',
       stroke: n.color,
-      'stroke-width': '1.6'
+      'stroke-width': '1.5'
     });
     const badge = svgEl('text', {
       y: 4,
       fill: n.color,
       'font-family': 'monospace',
-      'font-size': n.id === 'utkarsh' ? '14' : '11',
+      'font-size': n.id === 'utkarsh' ? '13' : '10.5',
       'font-weight': '700',
       'text-anchor': 'middle',
       'pointer-events': 'none'
     });
     badge.textContent = n.short;
 
-    const label = svgEl('text', {
-      class: 'kg-label',
-      y: n.r + 16
-    });
+    const label = svgEl('text', { class: 'kg-label', y: n.r + 16 });
     label.textContent = n.label;
 
     g.appendChild(glow);
@@ -386,11 +370,7 @@ function initKnowledgeGraph() {
       draggingId = n.id;
       selectNode(n.id, true);
       if (g.setPointerCapture) {
-        try {
-          g.setPointerCapture(e.pointerId);
-        } catch {
-          // ignore
-        }
+        try { g.setPointerCapture(e.pointerId); } catch {}
       }
       startSpringSettle();
     });
@@ -424,7 +404,7 @@ function initKnowledgeGraph() {
     nodeEls.set(n.id, g);
   }
 
-  selectNode('quantum', false);
+  selectNode('utkforce', false);
 }
 
 document.addEventListener('DOMContentLoaded', initKnowledgeGraph);

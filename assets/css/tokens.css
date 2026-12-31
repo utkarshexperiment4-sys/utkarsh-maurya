@@ -44,21 +44,21 @@
   --border-subtle: rgba(255, 255, 255, 0.07);
   --border-default: rgba(255, 255, 255, 0.13);
   --border-strong: rgba(255, 255, 255, 0.24);
-  --border-accent: rgba(0, 240, 255, 0.38);
-  --border-emerald: rgba(16, 185, 129, 0.38);
+  --border-accent: rgba(56, 189, 248, 0.36);
+  --border-emerald: rgba(16, 185, 129, 0.36);
 
   /* Ink & Typography Contrast */
-  --text-primary: #f5f5f7;
+  --text-primary: #f4f4f6;
   --text-secondary: #b4b4c2;
   --text-muted: #848498;
 
-  /* Signal Accents */
-  --accent-cyan: #00f0ff;
-  --accent-cyan-soft: rgba(0, 240, 255, 0.12);
+  /* Restrained Signal Accents */
+  --accent-cyan: #38bdf8;
+  --accent-cyan-soft: rgba(56, 189, 248, 0.1);
   --accent-emerald: #10b981;
-  --accent-emerald-soft: rgba(16, 185, 129, 0.12);
-  --accent-indigo: #6366f1;
-  --accent-indigo-soft: rgba(99, 102, 241, 0.14);
+  --accent-emerald-soft: rgba(16, 185, 129, 0.1);
+  --accent-indigo: #818cf8;
+  --accent-indigo-soft: rgba(129, 140, 248, 0.1);
   --accent-amber: #f59e0b;
 
   /* Font Stacks */

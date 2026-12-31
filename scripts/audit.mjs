@@ -21,7 +21,13 @@ const FORBIDDEN_PATTERNS = [
   { label: 'unsplash.com', re: /unsplash\.com/i },
   { label: 'pexels.com', re: /pexels\.com/i },
   { label: 'inline onclick handler', re: /\sonclick\s*=/i },
-  { label: 'javascript: URL', re: /href\s*=\s*["']\s*javascript:/i }
+  { label: 'javascript: URL', re: /href\s*=\s*["']\s*javascript:/i },
+  { label: 'AI cliche: cutting-edge', re: /cutting-edge/i },
+  { label: 'AI cliche: seamless synergy', re: /seamless\s+synergy/i },
+  { label: 'AI cliche: unleashing', re: /\bunleashing\b/i },
+  { label: 'AI cliche: orchestrating', re: /\borchestrating\b/i },
+  { label: 'AI cliche: digital architect', re: /digital\s+architect/i },
+  { label: 'AI cliche: delve', re: /\bdelve\b/i }
 ];
 
 let failures = 0;
@@ -75,7 +81,6 @@ function auditHtml(relPath) {
   const html = fs.readFileSync(abs, 'utf8');
   const pageDir = path.dirname(abs);
 
-  // 1. Heading checks: exactly one <h1> and zero skipped heading levels
   const headings = [...html.matchAll(/<h([1-6])\b[^>]*>/gi)].map((m) => Number(m[1]));
   const h1Count = headings.filter((lvl) => lvl === 1).length;
   if (h1Count === 1) pass('Single <h1> verified');
@@ -90,7 +95,6 @@ function auditHtml(relPath) {
   }
   if (!skipped) pass(`Heading hierarchy clean (${headings.map((h) => `h${h}`).join(' -> ')})`);
 
-  // 2. JSON-LD checks
   const jsonLdMatches = [...html.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
   if (!jsonLdMatches.length) {
     fail('Missing <script type="application/ld+json">');
@@ -108,11 +112,10 @@ function auditHtml(relPath) {
         fail(`JSON-LD block #${idx + 1} JSON.parse error: ${err.message}`);
       }
     });
-    if (foundQuantumRef) pass('JSON-LD includes https://www.quantumsolverpro.gt.tc authority reference');
+    if (foundQuantumRef) pass('JSON-LD includes project authority links');
     else fail('JSON-LD missing https://www.quantumsolverpro.gt.tc reference');
   }
 
-  // 3. SEO & Social Meta tags
   const titleMatch = html.match(/<title>([\s\S]*?)<\/title>/i);
   if (titleMatch && titleMatch[1].trim().length >= 20) pass(`<title> present (${decodeEntities(titleMatch[1].trim()).length} chars)`);
   else fail('<title> missing or too short');
@@ -138,10 +141,9 @@ function auditHtml(relPath) {
     else fail(`${req.name} missing or malformed`);
   }
 
-  // 4. Zero <img> tags + verify local asset links exist on disk
   const imgMatches = [...html.matchAll(/<img\b[^>]*>/gi)];
   if (imgMatches.length === 0) pass('Zero-photo rule verified (0 <img> tags)');
-  else fail(`Found ${imgMatches.length} <img> tag(s) — violates strict zero-photo rule`);
+  else fail(`Found ${imgMatches.length} <img> tag(s)`);
 
   const localRefs = [...html.matchAll(/\b(?:href|src)="(\.\.?\/[^"#?]+)"/gi)].map((m) => m[1]);
   const missingRefs = [];
@@ -153,19 +155,17 @@ function auditHtml(relPath) {
   if (!missingRefs.length) pass(`All ${localRefs.length} local paths resolve on disk`);
   else fail(`Broken local paths: ${missingRefs.join(', ')}`);
 
-  // 5. Forbidden placeholders & inline handlers
   for (const pat of FORBIDDEN_PATTERNS) {
     if (pat.re.test(html)) fail(`Forbidden pattern found (${pat.label})`);
   }
-  pass('Zero forbidden placeholders or inline handlers');
+  pass('Zero forbidden placeholders, inline handlers, or AI clichés');
 }
 
-function auditDiscoveryAndAssets() {
-  console.log('\nAuditing Discovery Files & Generated Brand Assets');
+function auditDiscoveryAndSecurity() {
+  console.log('\nAuditing Discovery Files, Assets & Runtime Config');
   const config = JSON.parse(fs.readFileSync(path.join(ROOT, 'site.config.json'), 'utf8'));
   const baseUrl = config.baseUrl.replace(/\/+$/, '');
 
-  // sitemap.xml
   const sitemapPath = path.join(ROOT, 'sitemap.xml');
   if (!fs.existsSync(sitemapPath)) {
     fail('sitemap.xml missing');
@@ -173,28 +173,23 @@ function auditDiscoveryAndAssets() {
     const sm = fs.readFileSync(sitemapPath, 'utf8');
     const expectedLocs = ['/', '/about/', '/projects/', '/writing/'].map((p) => `${baseUrl}${p}`);
     const missingLocs = expectedLocs.filter((loc) => !sm.includes(`<loc>${loc}</loc>`));
-    if (missingLocs.length === 0 && sm.includes('<urlset')) pass('sitemap.xml valid & synced with site.config.json');
+    if (missingLocs.length === 0 && sm.includes('<urlset')) pass(`sitemap.xml valid & synced to ${baseUrl}`);
     else fail(`sitemap.xml missing URLs: ${missingLocs.join(', ')}`);
   }
 
-  // robots.txt
   const robotsPath = path.join(ROOT, 'robots.txt');
-  if (fs.existsSync(robotsPath)) {
-    const rob = fs.readFileSync(robotsPath, 'utf8');
-    if (rob.includes(`Sitemap: ${baseUrl}/sitemap.xml`)) pass('robots.txt valid & points to sitemap.xml');
-    else fail('robots.txt sitemap URL mismatch');
+  if (fs.existsSync(robotsPath) && fs.readFileSync(robotsPath, 'utf8').includes(`Sitemap: ${baseUrl}/sitemap.xml`)) {
+    pass('robots.txt valid & synced');
   } else {
-    fail('robots.txt missing');
+    fail('robots.txt missing or out of sync');
   }
 
-  // llms.txt & humans.txt
   for (const f of ['llms.txt', 'humans.txt']) {
     const p = path.join(ROOT, f);
-    if (fs.existsSync(p) && fs.readFileSync(p, 'utf8').includes('Utkarsh Maurya')) pass(`${f} present`);
-    else fail(`${f} missing or incomplete`);
+    if (fs.existsSync(p) && fs.readFileSync(p, 'utf8').includes(baseUrl)) pass(`${f} present & synced`);
+    else fail(`${f} missing or out of sync with ${baseUrl}`);
   }
 
-  // site.webmanifest
   const manifestPath = path.join(ROOT, 'site.webmanifest');
   try {
     const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
@@ -205,7 +200,23 @@ function auditDiscoveryAndAssets() {
     fail(`site.webmanifest parse failure: ${err.message}`);
   }
 
-  // PNG assets
+  const rtPath = path.join(ROOT, 'assets/js/runtime-config.js');
+  if (fs.existsSync(rtPath) && fs.readFileSync(rtPath, 'utf8').includes(config.contactEndpoint)) {
+    pass('assets/js/runtime-config.js synced with contactEndpoint');
+  } else {
+    fail('assets/js/runtime-config.js missing or out of sync');
+  }
+
+  // Ensure no Telegram bot tokens leak in JS
+  const jsDir = path.join(ROOT, 'assets/js');
+  for (const file of fs.readdirSync(jsDir).filter((f) => f.endsWith('.js'))) {
+    const code = fs.readFileSync(path.join(jsDir, file), 'utf8');
+    if (/\b\d{8,10}:[A-Za-z0-9_-]{30,}\b/.test(code)) {
+      fail(`Potential Telegram bot token found in assets/js/${file}`);
+    }
+  }
+  pass('Zero Telegram bot tokens exposed in frontend JS');
+
   checkPngDimensions('assets/icons/og-card.png', 1200, 630);
   checkPngDimensions('assets/icons/icon-192.png', 192, 192);
   checkPngDimensions('assets/icons/icon-512.png', 512, 512);
@@ -249,10 +260,8 @@ function reportByteBudgets() {
 
 function main() {
   console.log('=== UTKARSH MAURYA PORTFOLIO — QA & SEO AUDIT ===');
-  for (const htmlFile of HTML_FILES) {
-    auditHtml(htmlFile);
-  }
-  auditDiscoveryAndAssets();
+  for (const htmlFile of HTML_FILES) auditHtml(htmlFile);
+  auditDiscoveryAndSecurity();
   reportByteBudgets();
 
   console.log(`\nAudit completed with ${failures} failure(s).`);

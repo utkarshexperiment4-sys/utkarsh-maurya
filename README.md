@@ -1,72 +1,40 @@
-# Utkarsh Maurya — Official Biography, Interactive Portfolio & Technical SEO Architecture
+# Utkarsh Maurya — Portfolio & Projects
 
-Zero-framework, multi-page developer biography and flagship portfolio engineered for **Utkarsh Maurya** (also known as **Naman Maurya**) — Web Developer, Systems Builder, and Author from Uttar Pradesh, India, creator of **#1 Google-ranked Quantum Solver Pro** (`https://www.quantumsolverpro.gt.tc`).
+Personal site and project index for **Utkarsh Maurya** (also known as **Naman Maurya**) — web developer, AI builder, and author from Uttar Pradesh, India.
 
----
-
-## Architecture Highlights
-
-- **Zero Runtime Dependencies:** Pure standards-compliant HTML5, modular CSS3 (`tokens`, `base`, `layout`, `components`, `animations`, `print`), and ES2024 JavaScript modules.
-- **Zero-Photo Obsidian Aesthetic:** Built entirely with typographic scale, hairline borders, reactive HTML5 2D Canvas physics (`quantum-canvas.js`), bespoke inline SVG technical schematics, and programmatically generated PNG brand assets (`scripts/generate-assets.mjs`).
-- **Interactive Shell & Knowledge Graph:** Includes an interactive developer CLI (`utkarsh@termux:~ $`), draggable/keyboard-accessible SVG Entity Knowledge Graph (`knowledge-graph.js`), `⌘K` / `Ctrl+K` Command Palette, opt-in Web Audio API micro-sounds (`sound-engine.js`), and live browser Performance Telemetry HUD (`telemetry.js`).
-- **Google Top-10 SEO Ready:** Full `@graph` JSON-LD Knowledge Graph (`Person`, `ProfilePage`, `SoftwareApplication`, `Book`, `CreativeWork`, `FAQPage`, `TechArticle`, `BreadcrumbList`), strict canonicals, `sitemap.xml`, `robots.txt`, and `llms.txt`.
+Live URL target: `https://www.utkarshmaurya.workers.dev/`
 
 ---
 
-## Repository Structure
+## Featured Projects Covered
 
-```text
-/
-├── site.config.json                  # Single source of truth for live baseUrl & verified profiles
-├── package.json                      # Build, domain sync, preview & audit scripts
-├── index.html                        # Homepage, interactive terminal, Quantum Solver Pro spotlight & biography
-├── about/index.html                  # Extended biography, 5 operating principles & printable press sheet
-├── projects/index.html               # Deep-dive engineering case studies with SVG architecture diagrams
-├── writing/index.html                # The Psychology of Indian Student spotlight + 3 technical essays
-├── 404.html                          # Interactive terminal-styled route recovery page
-├── assets/css/                       # Modular design system stylesheets
-├── assets/js/                        # Modular interactive ES2024 engines
-├── assets/icons/                     # SVG monogram + programmatically generated PNG icons & OG card
-└── scripts/                          # Zero-dependency Node tooling (assets, domain sync, QA audit)
-```
+- **UtkForceAI** (`https://utkarshexperiment4-sys.github.io/UTKFORCEAI-/`) — Custom FastAPI + RAG + multimodal AI assistant (also embedded inside Quantum Solver Pro).
+- **Quantum Solver Pro** (`https://www.quantumsolverpro.gt.tc`) — 40+ browser physics/math calculators (#1 on Google).
+- **Chitrapat** (`https://utkarshexperiment4-sys.github.io/Chitrapat/`) — Cloud video-hosting PWA built with Firebase Firestore & Cloudinary XHR uploads.
+- **Tiwari Tent House** (`https://tiwaritenthouse.vercel.app/`) — Client site built under UT K4 Services (React + TypeScript on Vercel).
+- **Samrat Ashoka – The Great** (`https://utkarshexperiment4-sys.github.io/Samrat-Ashoka-/`) — Static historical showcase on GitHub Pages.
+- **Telegram Bots & Contact Relay** (`https://my-sweet-brother.onrender.com`) — Python/FastAPI + MongoDB bots on Render.
+- **The Psychology of Indian Student** — Book & essays on student focus and mobile CLI + hardware building.
 
 ---
 
-## Quick Commands
+## Configuration (`site.config.json`)
 
-### 1. Preview Locally
-```bash
-python3 -m http.server 4173
-# or:
-npm run preview
-```
-Then open `http://localhost:4173/`.
+Edit `site.config.json` and run `npm run sync-domain` to update all HTML, JSON-LD, `sitemap.xml`, `robots.txt`, `llms.txt`, `ads.txt`, and `assets/js/runtime-config.js`:
 
-### 2. Swap Domain / Update Social Profiles
-1. Edit `site.config.json`:
-   - For repository GitHub Pages: `"https://utkarshexperiment4-sys.github.io/utkarsh-maurya"`
-   - For user root GitHub Pages: `"https://utkarshexperiment4-sys.github.io"`
-   - For custom `.is-a.dev` / `.me` / `.com`: `"https://utkarshmaurya.is-a.dev"` (and copy `CNAME.example` to `CNAME`)
-   - Populate any live URLs inside `optionalProfiles` (`linkedin`, `instagram`, `medium`, `devto`, `youtube`).
-2. Propagate across all HTML canonicals, OG tags, JSON-LD `@graph`, `sitemap.xml`, `robots.txt`, and `llms.txt`:
-```bash
-npm run sync-domain
-```
-
-### 3. Regenerate Brand PNG Assets
-```bash
-npm run build-assets
-```
-
-### 4. Run Full QA & SEO Audit
-```bash
-npm run audit
-```
+- `baseUrl`: Live canonical URL (`https://www.utkarshmaurya.workers.dev`)
+- `contactEndpoint`: FastAPI Telegram relay (`https://my-sweet-brother.onrender.com/submit`)
+- `googleSiteVerification`: Search Console verification token (injects `<meta name="google-site-verification">`)
+- `gaMeasurementId`: GA4 Measurement ID (`G-XXXXXXXXXX`)
+- `adsenseClientId`: AdSense publisher ID (`ca-pub-...`) + `adsenseSlots` (auto-generates `ads.txt` and enables subtle slots on `/writing/`)
 
 ---
 
-## Deploying to GitHub Pages
+## Useful Commands
 
-1. Push this repository to GitHub on branch `main`.
-2. In GitHub repository settings, navigate to **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**.
-3. Every push to `main` runs `.github/workflows/deploy.yml`, executes `node scripts/audit.mjs`, and deploys directly to GitHub Pages.
+```bash
+npm run preview       # Serve locally on http://localhost:4173
+npm run build-assets  # Regenerate PNG icons & og-card.png
+npm run sync-domain   # Sync site.config.json across HTML, XML, JSON-LD & runtime-config.js
+npm run audit         # Verify HTML structure, JSON-LD, SEO tags, zero <img>, zero AI buzzwords
+```

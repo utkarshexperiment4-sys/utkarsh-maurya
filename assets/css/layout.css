@@ -262,8 +262,7 @@
   padding-bottom: clamp(3.5rem, 6vw, 5.5rem);
   overflow: hidden;
   background:
-    radial-gradient(62% 50% at 18% 22%, rgba(99, 102, 241, 0.14), transparent 72%),
-    radial-gradient(50% 45% at 84% 26%, rgba(0, 240, 255, 0.08), transparent 70%),
+    radial-gradient(56% 48% at 16% 20%, rgba(56, 189, 248, 0.06), transparent 72%),
     var(--bg-void);
 }
 
@@ -274,7 +273,7 @@
   height: 100%;
   z-index: var(--z-canvas);
   pointer-events: none;
-  opacity: 0.86;
+  opacity: 0.48;
 }
 
 .hero-inner {

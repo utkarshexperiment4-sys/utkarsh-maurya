@@ -1,33 +1,25 @@
-# Utkarsh Maurya — Official Developer Identity & Portfolio
+# Utkarsh Maurya — Developer Portfolio & Projects
 
-> Self-taught Web Developer, Systems Builder, and Author from Uttar Pradesh, India (also known as Naman Maurya). Creator of Quantum Solver Pro (ranked #1 on Google) and author of The Psychology of Indian Student.
+> Self-taught web developer, AI builder, hardware tinkerer, and author from Uttar Pradesh, India (also known as Naman Maurya).
 
-## Canonical Identity
-- **Full Name:** Utkarsh Maurya
-- **Alternate Name:** Naman Maurya
-- **Role:** Web Developer, Systems Builder, and Author
+## Identity
+- **Name:** Utkarsh Maurya (also known as Naman Maurya)
 - **Location:** Uttar Pradesh, India
-- **Official Portfolio:** https://utkarshexperiment4-sys.github.io/utkarsh-maurya/
+- **Website:** https://www.utkarshmaurya.workers.dev/
 - **GitHub:** https://github.com/utkarshexperiment4-sys
+- **Instagram:** https://www.instagram.com/utkarsh16144
 
-## Flagship Proof-of-Authority Project
-- **Quantum Solver Pro (Utkarsh Quantum Solver):** https://www.quantumsolverpro.gt.tc
-  - Browser-native physics and scientific problem-solving web application engineered from scratch by Utkarsh Maurya.
-  - Ranked **#1 organically on Google** for `"Quantum Solver Pro"`.
-
-## Shipped Projects & Works
-- **Quantum Solver Pro:** https://www.quantumsolverpro.gt.tc
-- **Samrat Ashoka – The Great:** https://utkarshexperiment4-sys.github.io/Samrat-Ashoka-/ (Historical web showcase deployed on GitHub Pages)
-- **Telegram Automation Bot:** Python + Telegram Bot API + MongoDB + Render cloud automation pipeline
-- **The Psychology of Indian Student (Book, 2026):** Authored work examining academic pressure, student mindset, and psychological clarity in India
-
-## Technical Capabilities
-- **Frontend & SEO:** Semantic HTML5, Modern CSS3, Vanilla JavaScript (ES2024), Core Web Vitals optimization, JSON-LD Knowledge Graphs, Procedural SVG/Canvas Graphics
-- **Backend & Automation:** Python, Telegram Bot API, MongoDB, REST APIs, Render Cloud
-- **Environment:** Termux (Linux CLI on Android), Git, GitHub, GitHub Pages, Netlify
+## Main Projects
+- **UtkForceAI:** https://utkarshexperiment4-sys.github.io/UTKFORCEAI-/ — Custom FastAPI AI assistant with RAG lookup, image support, Gemini 2.5 Flash, OpenRouter, and OpenAI; powers the Physics AI Assistant inside Quantum Solver Pro.
+- **Quantum Solver Pro:** https://www.quantumsolverpro.gt.tc — Browser physics and equation calculator with 40+ formulas, ranked #1 on Google for its query.
+- **Chitrapat:** https://utkarshexperiment4-sys.github.io/Chitrapat/ — Cloud video-hosting PWA built with Firebase Firestore and Cloudinary XHR uploads.
+- **Tiwari Tent House (UT K4 Services):** https://tiwaritenthouse.vercel.app/ — Live React + TypeScript client website with WhatsApp booking.
+- **Samrat Ashoka – The Great:** https://utkarshexperiment4-sys.github.io/Samrat-Ashoka-/ — Historical static site hosted on GitHub Pages.
+- **Telegram Automation & Contact Relay:** Python/FastAPI bots with MongoDB on Render (`https://my-sweet-brother.onrender.com`).
+- **The Psychology of Indian Student (Book, 2026):** Written on student mindset, exam stress, and focus in India.
 
 ## Site Pages
-- [Home & Core Biography](https://utkarshexperiment4-sys.github.io/utkarsh-maurya/)
-- [Extended Biography & Press Fact Sheet](https://utkarshexperiment4-sys.github.io/utkarsh-maurya/about/)
-- [Engineering Case Studies](https://utkarshexperiment4-sys.github.io/utkarsh-maurya/projects/)
-- [Book Overview & Technical Essays](https://utkarshexperiment4-sys.github.io/utkarsh-maurya/writing/)
+- [Home](https://www.utkarshmaurya.workers.dev/)
+- [About](https://www.utkarshmaurya.workers.dev/about/)
+- [Projects](https://www.utkarshmaurya.workers.dev/projects/)
+- [Book & Writing](https://www.utkarshmaurya.workers.dev/writing/)

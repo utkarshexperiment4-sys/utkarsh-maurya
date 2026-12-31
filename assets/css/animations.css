@@ -1,13 +1,12 @@
 /* ==========================================================================
-   GPU-Composited Animations & Strict Reduced-Motion Overrides
-   Only animate transform and opacity to avoid layout thrashing.
+   GPU-Composited Transitions & Strict Reduced-Motion Overrides
    ========================================================================== */
 
 .reveal {
   opacity: 0;
-  transform: translateY(16px);
-  transition: opacity var(--duration-slow) var(--ease-out-expo),
-    transform var(--duration-slow) var(--ease-out-expo);
+  transform: translateY(12px);
+  transition: opacity var(--duration-base) var(--ease-out-expo),
+    transform var(--duration-base) var(--ease-out-expo);
 }
 
 .reveal.is-visible {
@@ -15,36 +14,8 @@
   transform: translateY(0);
 }
 
-@keyframes pulseBeacon {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  50% {
-    transform: scale(1.22);
-    opacity: 0.65;
-  }
-}
-
 .pulse-dot {
-  animation: pulseBeacon 2.4s ease-in-out infinite;
-}
-
-@keyframes waveShift {
-  0% {
-    transform: translateX(0);
-  }
-  50% {
-    transform: translateX(-14px);
-  }
-  100% {
-    transform: translateX(0);
-  }
-}
-
-.svg-wave-drift {
-  animation: waveShift 9s ease-in-out infinite;
+  opacity: 0.92;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -63,10 +34,5 @@
   .reveal {
     opacity: 1;
     transform: none;
-  }
-
-  .pulse-dot,
-  .svg-wave-drift {
-    animation: none !important;
   }
 }
