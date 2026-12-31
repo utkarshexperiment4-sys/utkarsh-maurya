@@ -2,12 +2,12 @@
 Utkarsh Maurya (also known as Naman Maurya)
 Location: Uttar Pradesh, India
 GitHub: https://github.com/utkarshexperiment4-sys
-Website: https://www.utkarshmaurya.workers.dev/
+Website: https://utkarshexperiment4-sys.github.io/utkarsh-maurya/
 
 /* PROJECTS */
 UtkForceAI: https://utkarshexperiment4-sys.github.io/UTKFORCEAI-/
 Quantum Solver Pro: https://www.quantumsolverpro.gt.tc
-Chitrapat: https://utkarshexperiment4-sys.github.io/Chitrapat/
+Chitrapat 2.5: https://u75622807-sketch.github.io/Chitrapat-New/
 Tiwari Tent House: https://tiwaritenthouse.vercel.app/
 
 /* BUILT WITH */

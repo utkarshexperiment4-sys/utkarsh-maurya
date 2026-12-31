@@ -5,21 +5,21 @@
 ## Identity
 - **Name:** Utkarsh Maurya (also known as Naman Maurya)
 - **Location:** Uttar Pradesh, India
-- **Website:** https://www.utkarshmaurya.workers.dev/
+- **Website:** https://utkarshexperiment4-sys.github.io/utkarsh-maurya/
 - **GitHub:** https://github.com/utkarshexperiment4-sys
 - **Instagram:** https://www.instagram.com/utkarsh16144
 
 ## Main Projects
 - **UtkForceAI:** https://utkarshexperiment4-sys.github.io/UTKFORCEAI-/ — Custom FastAPI AI assistant with RAG lookup, image support, Gemini 2.5 Flash, OpenRouter, and OpenAI; powers the Physics AI Assistant inside Quantum Solver Pro.
 - **Quantum Solver Pro:** https://www.quantumsolverpro.gt.tc — Browser physics and equation calculator with 40+ formulas, ranked #1 on Google for its query.
-- **Chitrapat:** https://utkarshexperiment4-sys.github.io/Chitrapat/ — Cloud video-hosting PWA built with Firebase Firestore and Cloudinary XHR uploads.
+- **Chitrapat 2.5:** https://u75622807-sketch.github.io/Chitrapat-New/ — Rebuilt cloud video-hosting PWA using modular ES6 JS, Cloudinary XHR uploads with cancel/speed, QR code sharing, and Firestore security rules.
 - **Tiwari Tent House (UT K4 Services):** https://tiwaritenthouse.vercel.app/ — Live React + TypeScript client website with WhatsApp booking.
 - **Samrat Ashoka – The Great:** https://utkarshexperiment4-sys.github.io/Samrat-Ashoka-/ — Historical static site hosted on GitHub Pages.
 - **Telegram Automation & Contact Relay:** Python/FastAPI bots with MongoDB on Render (`https://my-sweet-brother.onrender.com`).
 - **The Psychology of Indian Student (Book, 2026):** Written on student mindset, exam stress, and focus in India.
 
 ## Site Pages
-- [Home](https://www.utkarshmaurya.workers.dev/)
-- [About](https://www.utkarshmaurya.workers.dev/about/)
-- [Projects](https://www.utkarshmaurya.workers.dev/projects/)
-- [Book & Writing](https://www.utkarshmaurya.workers.dev/writing/)
+- [Home](https://utkarshexperiment4-sys.github.io/utkarsh-maurya/)
+- [About](https://utkarshexperiment4-sys.github.io/utkarsh-maurya/about/)
+- [Projects](https://utkarshexperiment4-sys.github.io/utkarsh-maurya/projects/)
+- [Book & Writing](https://utkarshexperiment4-sys.github.io/utkarsh-maurya/writing/)

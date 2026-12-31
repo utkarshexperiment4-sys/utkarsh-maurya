@@ -48,7 +48,7 @@ function classifyOutbound(url) {
   const lower = url.toLowerCase();
   if (lower.includes('utkforceai')) return 'UtkForceAI';
   if (lower.includes('quantumsolverpro')) return 'Quantum Solver Pro';
-  if (lower.includes('chitrapat')) return 'Chitrapat';
+  if (lower.includes('chitrapat')) return 'Chitrapat 2.5';
   if (lower.includes('tiwaritenthouse')) return 'Tiwari Tent House';
   if (lower.includes('samrat-ashoka')) return 'Samrat Ashoka';
   if (lower.includes('github.com')) return 'GitHub';

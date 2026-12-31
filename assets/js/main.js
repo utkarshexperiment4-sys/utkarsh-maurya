@@ -231,7 +231,7 @@ function initCopyButtons() {
   if (copySummaryBtn) {
     copySummaryBtn.addEventListener('click', () => {
       const summary =
-        'Utkarsh Maurya (Naman Maurya) — Web Developer, AI & Systems Builder, and Author from Uttar Pradesh, India. Creator of UtkForceAI, Quantum Solver Pro, Chitrapat, and author of The Psychology of Indian Student.';
+        'Utkarsh Maurya (Naman Maurya) — Web Developer, AI & Systems Builder, and Author from Uttar Pradesh, India. Creator of UtkForceAI, Quantum Solver Pro, Chitrapat 2.5, and author of The Psychology of Indian Student.';
       copyToClipboard(summary, 'Bio summary copied');
     });
   }

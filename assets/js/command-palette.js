@@ -52,10 +52,10 @@ function buildCommands() {
     },
     {
       id: 'chitrapat',
-      title: 'Open Chitrapat (Cloud Video PWA)',
+      title: 'Open Chitrapat 2.5 (Cloud Video PWA)',
       category: 'VIDEO PWA',
-      keywords: 'chitrapat video platform cloudinary firebase',
-      run: () => { window.open('https://utkarshexperiment4-sys.github.io/Chitrapat/', '_blank', 'noopener'); }
+      keywords: 'chitrapat 2.5 video platform cloudinary firestore',
+      run: () => { window.open('https://u75622807-sketch.github.io/Chitrapat-New/', '_blank', 'noopener'); }
     },
     {
       id: 'tiwari',

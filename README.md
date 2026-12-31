@@ -2,7 +2,7 @@
 
 Personal site and project index for **Utkarsh Maurya** (also known as **Naman Maurya**) — web developer, AI builder, and author from Uttar Pradesh, India.
 
-Live URL target: `https://www.utkarshmaurya.workers.dev/`
+Live GitHub Pages URL: `https://utkarshexperiment4-sys.github.io/utkarsh-maurya/`
 
 ---
 
@@ -10,7 +10,7 @@ Live URL target: `https://www.utkarshmaurya.workers.dev/`
 
 - **UtkForceAI** (`https://utkarshexperiment4-sys.github.io/UTKFORCEAI-/`) — Custom FastAPI + RAG + multimodal AI assistant (also embedded inside Quantum Solver Pro).
 - **Quantum Solver Pro** (`https://www.quantumsolverpro.gt.tc`) — 40+ browser physics/math calculators (#1 on Google).
-- **Chitrapat** (`https://utkarshexperiment4-sys.github.io/Chitrapat/`) — Cloud video-hosting PWA built with Firebase Firestore & Cloudinary XHR uploads.
+- **Chitrapat 2.5** (`https://u75622807-sketch.github.io/Chitrapat-New/`) — Rebuilt, zero-build ES-module cloud video-hosting PWA with Cloudinary uploads, QR share, and strict Firestore rules.
 - **Tiwari Tent House** (`https://tiwaritenthouse.vercel.app/`) — Client site built under UT K4 Services (React + TypeScript on Vercel).
 - **Samrat Ashoka – The Great** (`https://utkarshexperiment4-sys.github.io/Samrat-Ashoka-/`) — Static historical showcase on GitHub Pages.
 - **Telegram Bots & Contact Relay** (`https://my-sweet-brother.onrender.com`) — Python/FastAPI + MongoDB bots on Render.
@@ -22,7 +22,7 @@ Live URL target: `https://www.utkarshmaurya.workers.dev/`
 
 Edit `site.config.json` and run `npm run sync-domain` to update all HTML, JSON-LD, `sitemap.xml`, `robots.txt`, `llms.txt`, `ads.txt`, and `assets/js/runtime-config.js`:
 
-- `baseUrl`: Live canonical URL (`https://www.utkarshmaurya.workers.dev`)
+- `baseUrl`: Live canonical URL (`https://utkarshexperiment4-sys.github.io/utkarsh-maurya`)
 - `contactEndpoint`: FastAPI Telegram relay (`https://my-sweet-brother.onrender.com/submit`)
 - `googleSiteVerification`: Search Console verification token (injects `<meta name="google-site-verification">`)
 - `gaMeasurementId`: GA4 Measurement ID (`G-XXXXXXXXXX`)

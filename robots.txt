@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.utkarshmaurya.workers.dev/sitemap.xml
+Sitemap: https://utkarshexperiment4-sys.github.io/utkarsh-maurya/sitemap.xml

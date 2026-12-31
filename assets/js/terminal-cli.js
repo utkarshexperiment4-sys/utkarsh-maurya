@@ -82,7 +82,7 @@ function initTerminal() {
             '  whoami     — Name, location, and focus',
             '  utkforce   — UtkForceAI assistant & RAG backend',
             '  quantum    — Quantum Solver Pro (#1 on Google)',
-            '  chitrapat  — Cloud video-hosting PWA platform',
+            '  chitrapat  — Chitrapat 2.5 rebuilt video PWA',
             '  clients    — Tiwari Tent House & UT K4 client sites',
             '  projects   — Full list of shipped projects',
             '  bio        — Short story (Termux + hardware + web)',
@@ -107,7 +107,7 @@ function initTerminal() {
         block.appendChild(document.createTextNode(' • '));
         block.appendChild(createLink('https://www.quantumsolverpro.gt.tc', 'Quantum Solver Pro'));
         block.appendChild(document.createTextNode(' • '));
-        block.appendChild(createLink('https://utkarshexperiment4-sys.github.io/Chitrapat/', 'Chitrapat'));
+        block.appendChild(createLink('https://u75622807-sketch.github.io/Chitrapat-New/', 'Chitrapat 2.5'));
         appendLine(block);
         break;
       }
@@ -139,10 +139,10 @@ function initTerminal() {
 
       case 'chitrapat': {
         const block = createEl('div', 'term-line');
-        block.appendChild(createEl('span', 'term-accent', 'Chitrapat — Cloud Video Platform (PWA)\n'));
-        block.appendChild(document.createTextNode('Stack   : Vanilla JS, Firebase Firestore, Cloudinary XHR upload + Service Worker\n'));
+        block.appendChild(createEl('span', 'term-accent', 'Chitrapat 2.5 — Rebuilt Cloud Video PWA\n'));
+        block.appendChild(document.createTextNode('Stack   : Modular ES6 JS, Cloudinary XHR upload + cancel, Firestore rules, QR share\n'));
         block.appendChild(document.createTextNode('Live    : '));
-        block.appendChild(createLink('https://utkarshexperiment4-sys.github.io/Chitrapat/', 'https://utkarshexperiment4-sys.github.io/Chitrapat/'));
+        block.appendChild(createLink('https://u75622807-sketch.github.io/Chitrapat-New/', 'https://u75622807-sketch.github.io/Chitrapat-New/'));
         appendLine(block);
         break;
       }
@@ -166,8 +166,8 @@ function initTerminal() {
         block.appendChild(createLink('https://utkarshexperiment4-sys.github.io/UTKFORCEAI-/', 'Launch ↗'));
         block.appendChild(document.createTextNode('\n2. Quantum Solver Pro (#1) -> '));
         block.appendChild(createLink('https://www.quantumsolverpro.gt.tc', 'Launch ↗'));
-        block.appendChild(document.createTextNode('\n3. Chitrapat Video PWA     -> '));
-        block.appendChild(createLink('https://utkarshexperiment4-sys.github.io/Chitrapat/', 'Open ↗'));
+        block.appendChild(document.createTextNode('\n3. Chitrapat 2.5 Video PWA -> '));
+        block.appendChild(createLink('https://u75622807-sketch.github.io/Chitrapat-New/', 'Open ↗'));
         block.appendChild(document.createTextNode('\n4. Tiwari Tent House       -> '));
         block.appendChild(createLink('https://tiwaritenthouse.vercel.app/', 'Open ↗'));
         block.appendChild(document.createTextNode('\n5. Samrat Ashoka           -> '));
@@ -198,7 +198,7 @@ function initTerminal() {
             'Frontend   : HTML5, CSS3, Vanilla JS, React, TypeScript, PWAs',
             'AI & Data  : FastAPI, RAG, Gemini / OpenRouter APIs, scikit-learn, MongoDB, Firestore',
             'Automation : Python, Telegram Bot API, Node.js, Render',
-            'Workflow   : Termux (Android Linux), Git, GitHub, Cloudflare Workers, Vercel, Hardware repair'
+            'Workflow   : Termux (Android Linux), Git, GitHub, GitHub Pages, Vercel, Hardware repair'
           ].join('\n')
         );
         break;
@@ -234,7 +234,7 @@ function initTerminal() {
             ' _   _ __  __    utkarsh@termux',
             '| | | |  \\/  |   --------------',
             '| |_| | |\\/| |   Base     : Uttar Pradesh, IN',
-            ' \\___/|_|  |_|   Projects : UtkForceAI, Quantum Solver Pro, Chitrapat',
+            ' \\___/|_|  |_|   Projects : UtkForceAI, Quantum Solver Pro, Chitrapat 2.5',
             `                 Viewport : ${vp} (${host})`,
             '                 Contact  : Telegram bot ready (#contact)'
           ].join('\n'),

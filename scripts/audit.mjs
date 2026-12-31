@@ -217,6 +217,29 @@ function auditDiscoveryAndSecurity() {
   }
   pass('Zero Telegram bot tokens exposed in frontend JS');
 
+  // Ensure zero stale workers.dev or old Chitrapat references remain anywhere
+  const checkFiles = [
+    ...HTML_FILES,
+    'site.config.json',
+    'sitemap.xml',
+    'robots.txt',
+    'llms.txt',
+    'humans.txt',
+    'README.md',
+    'SEO_LAUNCH_PLAYBOOK.md',
+    ...fs.readdirSync(jsDir).filter((f) => f.endsWith('.js')).map((f) => `assets/js/${f}`)
+  ];
+  for (const rel of checkFiles) {
+    const abs = path.join(ROOT, rel);
+    if (!fs.existsSync(abs)) continue;
+    const txt = fs.readFileSync(abs, 'utf8');
+    if (/workers\.dev/i.test(txt)) fail(`Stale workers.dev reference found in ${rel}`);
+    if (/utkarshexperiment4-sys\.github\.io\/Chitrapat|github\.com\/utkarshexperiment4-sys\/Chitrapat/i.test(txt)) {
+      fail(`Old Chitrapat URL found in ${rel}`);
+    }
+  }
+  pass('Zero stale workers.dev or old Chitrapat URLs across repo');
+
   checkPngDimensions('assets/icons/og-card.png', 1200, 630);
   checkPngDimensions('assets/icons/icon-192.png', 192, 192);
   checkPngDimensions('assets/icons/icon-512.png', 512, 512);

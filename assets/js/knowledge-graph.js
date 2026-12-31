@@ -56,19 +56,19 @@ const NODES = [
   },
   {
     id: 'chitrapat',
-    label: 'Chitrapat',
+    label: 'Chitrapat 2.5',
     short: 'VID',
-    role: 'Cloud Video Hosting PWA',
-    category: 'CLOUD PWA',
+    role: 'Rebuilt Cloud Video PWA',
+    category: 'VIDEO PWA 2.5',
     x: 565,
     y: 225,
     r: 24,
     color: '#38bdf8',
     summary:
-      'Mobile-friendly video upload and playback platform using Firebase Firestore for live metadata sync and Cloudinary XHR uploads with speed and progress feedback.',
-    tags: ['PWA', 'Firebase Firestore', 'Cloudinary XHR'],
-    ctaText: 'Open Chitrapat ↗',
-    ctaHref: 'https://utkarshexperiment4-sys.github.io/Chitrapat/',
+      'Cleanly rebuilt 2.5 version of my video-hosting PWA: modular ES6 code, drag-and-drop Cloudinary uploads with speed/cancel support, QR sharing, Firestore rules, and offline demo fallback.',
+    tags: ['PWA 2.5', 'ES Modules', 'Cloudinary + Firestore'],
+    ctaText: 'Open Chitrapat 2.5 ↗',
+    ctaHref: 'https://u75622807-sketch.github.io/Chitrapat-New/',
     external: true
   },
   {

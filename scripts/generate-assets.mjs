@@ -423,8 +423,8 @@ function generateOgCard() {
   c.strokeCapsule(86, 474, W - 86, 474, 0.6, 255, 255, 255, 0.12);
 
   // Balanced portfolio line & live domain
-  drawText(c, 'UTKFORCEAI • QUANTUM SOLVER PRO • CHITRAPAT', 88, 502, 13, 18, 4, 1.5, 16, 185, 129, 0.96);
-  drawText(c, 'WWW.UTKARSHMAURYA.WORKERS.DEV', 88, 538, 12, 16, 4, 1.35, 148, 156, 178, 0.92);
+  drawText(c, 'UTKFORCEAI • QUANTUM SOLVER PRO • CHITRAPAT 2.5', 88, 502, 12.5, 18, 3.8, 1.45, 16, 185, 129, 0.96);
+  drawText(c, 'UTKARSHEXPERIMENT4-SYS.GITHUB.IO/UTKARSH-MAURYA', 88, 538, 11.5, 15.5, 3.5, 1.3, 148, 156, 178, 0.92);
 
   const outPath = path.join(OUT_DIR, 'og-card.png');
   fs.writeFileSync(outPath, encodePNG(W, H, c.buf));
