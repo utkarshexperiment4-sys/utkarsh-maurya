@@ -1,0 +1,73 @@
+/* ==========================================================================
+   Print & PDF Stylesheet — Clean Monochrome Biography & Press Fact Sheet
+   ========================================================================== */
+
+@media print {
+  *,
+  *::before,
+  *::after {
+    background: transparent !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+
+  body::before,
+  .site-header,
+  .mobile-drawer,
+  .hero-canvas,
+  .hero-terminal-wrap,
+  .terminal-chips,
+  .palette-backdrop,
+  .toast-region,
+  .no-print,
+  .filter-bar,
+  .graph-stage {
+    display: none !important;
+  }
+
+  .section,
+  .page-hero,
+  .hero-section {
+    padding-block: 14pt !important;
+    min-height: auto !important;
+    border-top: 0.75pt solid #cccccc !important;
+  }
+
+  .hero-title,
+  .page-hero-title {
+    font-size: 24pt !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+  }
+
+  .bio-grid,
+  .case-grid,
+  .principle-grid {
+    display: block !important;
+  }
+
+  .infobox,
+  .panel,
+  .timeline-item,
+  .project-card,
+  .flagship-card {
+    border: 0.75pt solid #999999 !important;
+    margin-bottom: 12pt !important;
+    break-inside: avoid;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 8.5pt;
+    color: #333333 !important;
+  }
+}
